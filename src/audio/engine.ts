@@ -55,6 +55,7 @@ export class SessionEngine {
   /** Bumped on every backup change, so a slow schedule call can't outlive a cancel. */
   private backupGen = 0;
   private listeners = new Set<(snapshot: EngineSnapshot) => void>();
+  private last: EngineSnapshot | null = null;
 
   constructor(private readonly setup: SessionSetup) {
     this.schedule = buildSchedule(setup.timer);
@@ -63,6 +64,11 @@ export class SessionEngine {
   subscribe(listener: (snapshot: EngineSnapshot) => void): () => void {
     this.listeners.add(listener);
     return () => this.listeners.delete(listener);
+  }
+
+  /** The snapshot last sent to listeners; stable between updates (for useSyncExternalStore). */
+  current(): EngineSnapshot | null {
+    return this.last;
   }
 
   snapshot(now = Date.now()): EngineSnapshot | null {
@@ -233,6 +239,7 @@ export class SessionEngine {
 
   private emit(): void {
     const snapshot = this.snapshot();
+    this.last = snapshot;
     if (snapshot) for (const listener of this.listeners) listener(snapshot);
   }
 

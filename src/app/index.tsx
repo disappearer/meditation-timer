@@ -1,142 +1,105 @@
-// TEMPORARY session test screen (README step 3): drives the audio engine with a fixed short
-// setup so it can be checked on the phone. Replaced by the real screens in step 4.
-import { activateKeepAwakeAsync, deactivateKeepAwake } from "expo-keep-awake";
-import { useEffect, useRef, useState } from "react";
-import { Button, ScrollView, StyleSheet, Text, View } from "react-native";
+import { router } from "expo-router";
+import { useState } from "react";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { SessionEngine, type EngineSnapshot, type SessionSetup } from "@/audio/engine";
+import { startSession } from "@/audio/session-store";
+import { AMBIENT_SOUNDS, BELL_SOUNDS } from "@/audio/sounds";
+import { formatClock, formatWarmup } from "@/core/format";
+import {
+  AmbientSheet,
+  BellsSheet,
+  DurationSheet,
+  IntervalSheet,
+  VolumeSheet,
+  WarmupSheet,
+  intervalLabel,
+  soundLabel,
+} from "@/setup/sheets";
+import { useSetup } from "@/setup/store";
+import { Button, IconButton, ListRow } from "@/ui/controls";
+import { ResonanceStrip } from "@/ui/ResonanceStrip";
+import { color, space, type } from "@/ui/theme";
 
-const KEEP_AWAKE_TAG = "session-test";
+type SheetName = "duration" | "warmup" | "ambient" | "interval" | "bells" | "volume";
 
-// 10 s warm-up, 3 min meditation, an interval bell every minute.
-function testSetup(withAmbient: boolean): SessionSetup {
-  return {
-    timer: {
-      warmupSec: 10,
-      durationSec: 180,
-      startBell: "test-bell",
-      intervalBells: { mode: "every", everySec: 60 },
-      intervalBell: "test-bell",
-      endBell: "test-bell",
-    },
-    ambient: withAmbient ? "test-ambient" : null,
-    gains: { start: 1, interval: 0.6, ambient: 0.5, end: 1 },
-  };
-}
+export default function SetupScreen() {
+  const insets = useSafeAreaInsets();
+  const setup = useSetup();
+  const { timer } = setup;
+  const [sheet, setSheet] = useState<SheetName | null>(null);
+  const close = () => setSheet(null);
 
-function formatMs(ms: number): string {
-  const total = Math.round(ms / 1000);
-  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
-}
-
-export default function SessionTestScreen() {
-  const [withAmbient, setWithAmbient] = useState(true);
-  const [snap, setSnap] = useState<EngineSnapshot | null>(null);
-  const engine = useRef<SessionEngine | null>(null);
-
-  useEffect(() => {
-    // Keep the screen on while the app is open. Deactivating can fail if the activity is
-    // already gone (seen when swiping the app away); that's harmless.
-    activateKeepAwakeAsync(KEEP_AWAKE_TAG).catch(() => {});
-    return () => {
-      deactivateKeepAwake(KEEP_AWAKE_TAG).catch(() => {});
-      engine.current?.dispose();
-    };
-  }, []);
-
-  const start = async () => {
-    engine.current?.dispose();
-    const e = new SessionEngine(testSetup(withAmbient));
-    engine.current = e;
-    e.subscribe(setSnap);
-    await e.start();
+  const start = () => {
+    startSession(setup);
+    router.push("/session");
   };
 
-  const e = engine.current;
-  const phase = snap?.state.phase;
-  const clock = snap?.clock;
-  const result = snap?.state.result;
-  const idle = !phase || phase === "finished" || phase === "cancelled";
+  const bells = `${soundLabel(BELL_SOUNDS, timer.startBell)} / ${soundLabel(BELL_SOUNDS, timer.endBell)}`;
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.title}>Session test</Text>
-      <Text style={styles.note}>10 s warm-up, 3 min, a bell every minute</Text>
-
-      <Text style={styles.phase}>
-        {phase ?? "not started"}
-        {clock?.paused ? " (paused)" : ""}
-      </Text>
-      {clock && (
-        <Text style={styles.clock}>
-          {clock.overtimeMs > 0 ? `+${formatMs(clock.overtimeMs)}` : formatMs(clock.remainingMs)}
+    <View style={[styles.screen, { paddingTop: insets.top }]}>
+      <View style={styles.appBar}>
+        <Text style={[type.title, styles.appTitle]} accessibilityRole="header">
+          Meditation
         </Text>
-      )}
+        <IconButton icon="volume-high" label="Volume" onPress={() => setSheet("volume")} />
+      </View>
 
-      {idle && (
-        <>
-          <Button
-            title={withAmbient ? "Ambient: test noise (tap to switch)" : "Ambient: none (tap to switch)"}
-            onPress={() => setWithAmbient(!withAmbient)}
+      <ScrollView contentContainerStyle={styles.content}>
+        <Pressable
+          onPress={() => setSheet("duration")}
+          accessibilityRole="button"
+          accessibilityLabel={`Meditation length ${Math.round(timer.durationSec / 60)} minutes`}
+          accessibilityHint="Opens a sheet to change it"
+          style={styles.timeBlock}
+        >
+          <Text style={[type.timeSetup, styles.time]}>{formatClock(timer.durationSec * 1000)}</Text>
+          <Text style={[type.bodySmall, styles.timeNote]}>
+            {timer.warmupSec > 0 ? `after a ${formatWarmup(timer.warmupSec)} warm-up` : "no warm-up"}
+          </Text>
+        </Pressable>
+
+        <View style={styles.strip}>
+          <ResonanceStrip timer={timer} />
+        </View>
+
+        <View style={styles.rows}>
+          <ListRow label="Meditation" value={`${Math.round(timer.durationSec / 60)} min`} onPress={() => setSheet("duration")} />
+          <ListRow label="Warm-up" value={formatWarmup(timer.warmupSec)} onPress={() => setSheet("warmup")} />
+          <ListRow label="Ambient sound" value={soundLabel(AMBIENT_SOUNDS, setup.ambient)} onPress={() => setSheet("ambient")} />
+          <ListRow
+            label="Interval bells"
+            value={intervalLabel(timer.intervalBells, timer.intervalBell)}
+            onPress={() => setSheet("interval")}
           />
-          <View style={styles.gap} />
-          <Button title="Start session" onPress={start} />
-        </>
-      )}
+          <ListRow label="Starting / ending bell" value={bells} onPress={() => setSheet("bells")} />
+        </View>
+      </ScrollView>
 
-      {(phase === "warmup" || phase === "running" || phase === "overtime") && (
-        <>
-          <Button
-            title={clock?.paused ? "Resume" : "Pause"}
-            onPress={() => (clock?.paused ? e?.resume() : e?.pause())}
-          />
-          <View style={styles.gap} />
-          {phase === "overtime" ? (
-            <Button title="Finish" onPress={() => e?.finish()} />
-          ) : (
-            <Button title="Stop" onPress={() => e?.stop()} />
-          )}
-        </>
-      )}
+      <View style={[styles.footer, { paddingBottom: insets.bottom + space.md }]}>
+        <Button label="Start" icon="play" size="large" onPress={start} />
+      </View>
 
-      {phase === "confirmStop" && (
-        <>
-          <Text style={styles.note}>Keep the time meditated so far?</Text>
-          <Button title="Keep" onPress={() => e?.keep()} />
-          <View style={styles.gap} />
-          <Button title="Discard" onPress={() => e?.discard()} />
-          <View style={styles.gap} />
-          <Button title="Back to session" onPress={() => e?.resume()} />
-        </>
-      )}
-
-      {phase === "summary" && (
-        <>
-          <Text style={styles.note}>Count the overtime?</Text>
-          <Button title="Yes" onPress={() => e?.confirm(true)} />
-          <View style={styles.gap} />
-          <Button title="No" onPress={() => e?.confirm(false)} />
-        </>
-      )}
-
-      {phase === "finished" && result && (
-        <Text style={styles.result}>
-          Saved: {formatMs(result.meditatedMs)} / {formatMs(result.plannedMs)}
-          {result.partial ? " (partial)" : ""}
-          {result.overtimeMs > 0 ? `, overtime +${formatMs(result.overtimeMs)}` : ""}
-        </Text>
-      )}
-      {phase === "cancelled" && <Text style={styles.result}>Nothing saved</Text>}
-    </ScrollView>
+      <DurationSheet visible={sheet === "duration"} onClose={close} />
+      <WarmupSheet visible={sheet === "warmup"} onClose={close} />
+      <AmbientSheet visible={sheet === "ambient"} onClose={close} />
+      <IntervalSheet visible={sheet === "interval"} onClose={close} />
+      <BellsSheet visible={sheet === "bells"} onClose={close} />
+      <VolumeSheet visible={sheet === "volume"} onClose={close} />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { padding: 24, paddingTop: 48 },
-  title: { fontSize: 22, fontWeight: "600" },
-  note: { marginVertical: 12, color: "#555" },
-  phase: { marginTop: 24, fontSize: 16, fontWeight: "600" },
-  clock: { fontSize: 56, fontVariant: ["tabular-nums"], marginVertical: 16 },
-  gap: { height: 12 },
-  result: { marginTop: 24, fontSize: 16 },
+  screen: { flex: 1, backgroundColor: color.ground },
+  appBar: { height: 64, flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingLeft: space.lg, paddingRight: space.xs },
+  appTitle: { color: color.text },
+  content: { paddingBottom: space.xl },
+  timeBlock: { paddingHorizontal: space.lg, paddingTop: space.lg },
+  time: { color: color.text },
+  timeNote: { color: color.textDim },
+  strip: { paddingHorizontal: space.lg, marginTop: space.xl },
+  rows: { marginTop: space.md, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.seam },
+  footer: { paddingHorizontal: space.lg, paddingTop: space.sm, backgroundColor: color.ground },
 });
