@@ -1971,14 +1971,13 @@
   resolved "https://registry.yarnpkg.com/@react-native/gradle-plugin/-/gradle-plugin-0.88.2.tgz#4990183e78bdb298b6958d60d9a672b3423fa446"
   integrity sha512-xNPYO7Tr+hysP10RhQELi7V7Ljn5ku446unSBpe07yVRMDy3xQSK75by99U0BM85NKh+CdMWHBFhts4IRcUMDA==
 
-"@react-native/jest-preset@^0.89.0":
-  version "0.89.0"
-  resolved "https://registry.yarnpkg.com/@react-native/jest-preset/-/jest-preset-0.89.0.tgz#0e538196e95a6079eb3ba5e56b185cafe8fd9bb6"
-  integrity sha512-1OtpdLM7gUoVnk1pPX6PG4p+pYxdk59JdJuUBcASsjVRuxNn7d6W3xqrFDwGKSqYP/bVjmnCIYuR8v+KDtbAww==
+"@react-native/jest-preset@~0.88.1":
+  version "0.88.2"
+  resolved "https://registry.yarnpkg.com/@react-native/jest-preset/-/jest-preset-0.88.2.tgz#bd7512ac96e55b6923094a54b465f7732bf609e8"
+  integrity sha512-fzZuL4WK0HR2QMha3QRymHSSloCi9cjpulq0tVIb+Cq6S6MyHdIFX0DPk0ri9ULo3iAVgtWqC+C6Z35l5e5GDw==
   dependencies:
-    "@babel/runtime" "^7.25.0"
     "@jest/create-cache-key-function" "^29.7.0"
-    "@react-native/js-polyfills" "0.89.0"
+    "@react-native/js-polyfills" "0.88.2"
     babel-jest "^29.7.0"
     jest-environment-node "^29.7.0"
     regenerator-runtime "^0.13.2"
@@ -1987,11 +1986,6 @@
   version "0.88.2"
   resolved "https://registry.yarnpkg.com/@react-native/js-polyfills/-/js-polyfills-0.88.2.tgz#2afa2582bb1f19ec106fd2a5c7aab93d06e18ce6"
   integrity sha512-qdmrWtqwbywTUUUkIOGNYWQm/ZAGdpMEQVCjY4oBlvPdaF8SLxKhvqTX8jpPUTcJ2C6WIhDkmLEn66J0aaeBBA==
-
-"@react-native/js-polyfills@0.89.0":
-  version "0.89.0"
-  resolved "https://registry.yarnpkg.com/@react-native/js-polyfills/-/js-polyfills-0.89.0.tgz#584d94ded0bb0bd2b0f346c72aaf4df1bf8588d9"
-  integrity sha512-fKTw+MQ6UXzLmmEmBTLA2ULZFdqq8DyQVamyJYVLEvahwqsWLG6rSyeeUn1Tf8vcmTA4fQMZqi+KRcTL6DKggA==
 
 "@react-native/normalize-colors@0.88.1":
   version "0.88.1"
