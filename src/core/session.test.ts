@@ -31,6 +31,11 @@ describe("session", () => {
     expect(sessionClock(s, T0 + min(4))).toMatchObject({ paused: false, remainingMs: sec(495) });
   });
 
+  it("reports active time elapsed since start, warm-up included and pauses left out", () => {
+    const s = run(start(), { type: "pause", now: T0 + min(1) }, { type: "resume", now: T0 + min(3) });
+    expect(sessionClock(s, T0 + min(4)).elapsedMs).toBe(min(2));
+  });
+
   it("cancels without asking when stopped during the warm-up", () => {
     const s = run(start(), { type: "stop", now: T0 + sec(10) });
     expect(s.phase).toBe("cancelled");

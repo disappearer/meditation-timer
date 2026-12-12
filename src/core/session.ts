@@ -53,6 +53,8 @@ export type SessionAction =
 export type SessionClock = {
   phase: Phase;
   paused: boolean;
+  /** Active (unpaused) time since the session started, warm-up included. */
+  elapsedMs: number;
   /** Time left in the warm-up or the meditation; 0 in overtime. */
   remainingMs: number;
   /** Time past the end of the meditation, up to the cap; 0 before it. */
@@ -140,6 +142,7 @@ export function sessionClock(state: SessionState, now: number): SessionClock {
   return {
     phase: isActive(state.phase) ? timePhase : state.phase,
     paused: state.pausedAt !== null,
+    elapsedMs: elapsed,
     remainingMs,
     overtimeMs: overtimeAt(state, now),
     overtimeCapped: overtimeAt(state, now) >= OVERTIME_CAP_MS,
