@@ -1,13 +1,15 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useState, type ReactNode } from "react";
 import {
   AccessibilityInfo,
   Animated,
   Easing,
   Modal,
+  PanResponder,
   Pressable,
   ScrollView,
   StyleSheet,
   Text,
+  useWindowDimensions,
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -24,19 +26,15 @@ function useReduceMotion(): boolean {
   return reduce;
 }
 
-/** Rises from below with a decelerating ease; appears instantly when animations are off. */
+/** Rises a little from below with a decelerating ease; appears instantly when animations are off. */
 function useRise(visible: boolean, distance: number) {
   const reduce = useReduceMotion();
   const [progress] = useState(() => new Animated.Value(0));
-  useEffect(() => {
-    if (!visible) {
-      progress.setValue(0);
-      return;
-    }
-    if (reduce) {
-      progress.setValue(1);
-      return;
-    }
+  useLayoutEffect(() => {
+    // On close it stays in place, and fades out together with the scrim.
+    if (!visible) return;
+    progress.setValue(reduce ? 1 : 0);
+    if (reduce) return;
     Animated.timing(progress, {
       toValue: 1,
       duration: 280,
@@ -50,7 +48,11 @@ function useRise(visible: boolean, distance: number) {
   };
 }
 
-/** Material modal bottom sheet. Back and a tap on the scrim close it. */
+/** Dragging past this share of the sheet's height, or flicking this fast (dp/ms), closes it. */
+const DISMISS_SHARE = 0.3;
+const DISMISS_SPEED = 0.8;
+
+/** Material modal bottom sheet. Back, a tap on the scrim and dragging it down close it. */
 export function Sheet({
   visible,
   onClose,
@@ -63,21 +65,103 @@ export function Sheet({
   children: ReactNode;
 }) {
   const insets = useSafeAreaInsets();
-  const rise = useRise(visible, 48);
+  const reduce = useReduceMotion();
+  const { height: windowHeight } = useWindowDimensions();
+  // Stays mounted until the exit animation is over.
+  const [mounted, setMounted] = useState(visible);
+  if (visible && !mounted) setMounted(true);
+  /** 0 until the sheet has been measured. */
+  const [height, setHeight] = useState(0);
+  const [offset] = useState(() => new Animated.Value(windowHeight));
+  const [scrim] = useState(() => new Animated.Value(0));
+
+  const measured = height > 0;
+  const animateOpen = useEffectEvent(() => {
+    offset.setValue(reduce ? 0 : height);
+    Animated.parallel([
+      Animated.timing(offset, {
+        toValue: 0,
+        duration: reduce ? 0 : 320,
+        easing: Easing.out(Easing.exp),
+        useNativeDriver: true,
+      }),
+      Animated.timing(scrim, { toValue: 1, duration: reduce ? 0 : 200, useNativeDriver: true }),
+    ]).start();
+  });
+  const animateClose = useEffectEvent(() => {
+    Animated.parallel([
+      Animated.timing(offset, {
+        toValue: height,
+        duration: reduce ? 0 : 200,
+        easing: Easing.in(Easing.quad),
+        useNativeDriver: true,
+      }),
+      Animated.timing(scrim, { toValue: 0, duration: reduce ? 0 : 200, useNativeDriver: true }),
+    ]).start(({ finished }) => {
+      // Not finished means it was opened again meanwhile.
+      if (!finished) return;
+      setMounted(false);
+      setHeight(0);
+      offset.setValue(windowHeight);
+    });
+  });
+  useEffect(() => {
+    if (!mounted || !measured) return;
+    if (visible) animateOpen();
+    else animateClose();
+  }, [visible, mounted, measured]);
+
+  const drag = useMemo(
+    () =>
+      PanResponder.create({
+        // Nothing else in the header takes touches, so claim them from the start.
+        onStartShouldSetPanResponder: () => true,
+        onPanResponderMove: (_, g) => offset.setValue(Math.max(0, g.dy)),
+        onPanResponderRelease: (_, g) => {
+          if (g.dy > height * DISMISS_SHARE || g.vy > DISMISS_SPEED) onClose();
+          else settle(offset);
+        },
+        onPanResponderTerminate: () => settle(offset),
+      }),
+    [height, offset, onClose],
+  );
+
   return (
-    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose} statusBarTranslucent>
-      <View style={styles.scrimWrap}>
-        <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel="Close" />
-        <Animated.View style={[styles.sheet, { paddingBottom: insets.bottom + space.md }, rise]}>
-          <View style={styles.handle} />
-          <Text style={[type.title, styles.sheetTitle]} accessibilityRole="header">
-            {title}
-          </Text>
+    <Modal visible={mounted} transparent animationType="none" onRequestClose={onClose} statusBarTranslucent>
+      <View style={styles.sheetWrap} pointerEvents={visible ? "auto" : "none"}>
+        <Animated.View style={[StyleSheet.absoluteFill, styles.sheetScrim, { opacity: scrim }]}>
+          <Pressable
+            style={StyleSheet.absoluteFill}
+            onPress={onClose}
+            accessibilityRole="button"
+            accessibilityLabel="Close"
+          />
+        </Animated.View>
+        <Animated.View
+          style={[styles.sheet, { paddingBottom: insets.bottom + space.md, transform: [{ translateY: offset }] }]}
+          onLayout={(e) => setHeight(e.nativeEvent.layout.height)}
+        >
+          <View {...drag.panHandlers}>
+            <View style={styles.handle} />
+            <Text style={[type.title, styles.sheetTitle]} accessibilityRole="header">
+              {title}
+            </Text>
+          </View>
           <ScrollView bounces={false}>{children}</ScrollView>
         </Animated.View>
       </View>
     </Modal>
   );
+}
+
+/** Slides a sheet that wasn't dragged far enough back into place. */
+function settle(offset: Animated.Value) {
+  Animated.timing(offset, {
+    toValue: 0,
+    duration: 200,
+    easing: Easing.out(Easing.cubic),
+    useNativeDriver: true,
+  }).start();
 }
 
 /** Material dialog, for decisions that must interrupt (stopping a session early). */
@@ -111,7 +195,8 @@ export function Dialog({
 }
 
 const styles = StyleSheet.create({
-  scrimWrap: { flex: 1, justifyContent: "flex-end", backgroundColor: color.scrim },
+  sheetWrap: { flex: 1, justifyContent: "flex-end" },
+  sheetScrim: { backgroundColor: color.scrim },
   sheet: {
     backgroundColor: color.surface,
     borderTopLeftRadius: 28,

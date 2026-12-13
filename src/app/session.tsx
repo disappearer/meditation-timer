@@ -1,5 +1,6 @@
 import { Redirect, router } from "expo-router";
-import { useEffect, useState } from "react";
+import { StatusBar } from "expo-status-bar";
+import { useEffect, useEffectEvent, useState } from "react";
 import { BackHandler, StyleSheet, Switch, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -32,6 +33,8 @@ function Session({ engine }: { engine: SessionEngine }) {
   // Android Back acts like Stop while the session runs; it never just drops the session.
   useEffect(() => {
     const sub = BackHandler.addEventListener("hardwareBackPress", () => {
+      // The summary handles Back itself.
+      if (phase === "summary" || phase === "finished") return false;
       if (phase === "warmup" || phase === "running" || phase === "overtime") engine.stop();
       return true;
     });
@@ -51,11 +54,13 @@ function Session({ engine }: { engine: SessionEngine }) {
 
   return (
     <View style={[styles.screen, { paddingTop: insets.top, paddingBottom: insets.bottom + space.md }]}>
+      {/* The time alone: the white status bar icons would outshine it. */}
+      <StatusBar hidden />
       <View style={styles.center}>
         <TimeDisplay clock={clock} />
       </View>
 
-      <View style={styles.controls}>
+      <View style={[styles.controls, styles.sessionControls]}>
         {clock.phase === "overtime" ? (
           <Button label="Finish" icon="check" size="large" onPress={() => engine.finish()} />
         ) : (
@@ -63,11 +68,11 @@ function Session({ engine }: { engine: SessionEngine }) {
             <Button
               label={clock.paused ? "Resume" : "Pause"}
               icon={clock.paused ? "play" : "pause"}
-              variant="tonal"
+              variant="quietTonal"
               onPress={() => (clock.paused ? engine.resume() : engine.pause())}
               style={styles.grow}
             />
-            <Button label="Stop" icon="stop" variant="outlined" onPress={() => engine.stop()} style={styles.grow} />
+            <Button label="Stop" icon="stop" variant="quietOutlined" onPress={() => engine.stop()} style={styles.grow} />
           </View>
         )}
       </View>
@@ -121,17 +126,27 @@ function StopDialog({ engine, state, clock }: { engine: SessionEngine; state: Se
 function Summary({ engine, state, clock }: { engine: SessionEngine; state: SessionState; clock: SessionClock }) {
   const insets = useSafeAreaInsets();
   const [countOvertime, setCountOvertime] = useState(true);
-  const askOvertime = state.phase === "summary" && clock.overtimeMs > 0;
+  const askOvertime = clock.overtimeMs > 0;
   const result = state.result;
   const planned = state.timing.durationSec * 1000;
   const partial = result?.partial ?? false;
-  // Until Done there is no result yet: the total follows the overtime switch.
-  const meditated = result ? result.meditatedMs : planned + (askOvertime && countOvertime ? clock.overtimeMs : 0);
+  // Until Done there is no result yet, and the total follows the overtime switch. Afterwards the
+  // same total stays up while the screen fades out.
+  const meditated = result ? result.meditatedMs + result.overtimeMs : planned + (countOvertime ? clock.overtimeMs : 0);
 
   const done = () => {
     if (state.phase === "summary") engine.confirm(askOvertime ? countOvertime : false);
     leave();
   };
+
+  const onBack = useEffectEvent(() => {
+    done();
+    return true;
+  });
+  useEffect(() => {
+    const sub = BackHandler.addEventListener("hardwareBackPress", () => onBack());
+    return () => sub.remove();
+  }, []);
 
   return (
     <View style={[styles.screen, { paddingTop: insets.top + space.xl, paddingBottom: insets.bottom + space.md }]}>
@@ -154,8 +169,8 @@ function Summary({ engine, state, clock }: { engine: SessionEngine; state: Sessi
             <Switch
               value={countOvertime}
               onValueChange={setCountOvertime}
-              trackColor={{ false: color.seam, true: color.patinaContainer }}
-              thumbColor={countOvertime ? color.patina : color.textDim}
+              trackColor={{ false: color.track, true: color.patinaContainer }}
+              thumbColor={countOvertime ? color.patina : color.text}
               accessibilityLabel={`Count the overtime, ${formatClock(clock.overtimeMs)}`}
             />
           </View>
@@ -176,6 +191,8 @@ const styles = StyleSheet.create({
   overtime: { color: color.patina },
   note: { color: color.textDim, textAlign: "center", marginTop: space.sm },
   controls: { paddingHorizontal: space.lg },
+  // Finish is the tallest control: keeping its height in every phase keeps the time still.
+  sessionControls: { minHeight: 64, justifyContent: "flex-end" },
   controlRow: { flexDirection: "row", gap: space.md },
   grow: { flex: 1 },
   isolate: { height: space.md },

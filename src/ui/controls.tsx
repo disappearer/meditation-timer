@@ -9,7 +9,7 @@ export type IconName = ComponentProps<typeof MaterialCommunityIcons>["name"];
 type ButtonProps = {
   label: string;
   onPress: () => void;
-  variant?: "filled" | "tonal" | "outlined" | "text";
+  variant?: "filled" | "tonal" | "outlined" | "quietTonal" | "quietOutlined";
   size?: "medium" | "large";
   icon?: IconName;
   disabled?: boolean;
@@ -20,7 +20,8 @@ const buttonColors = {
   filled: { bg: color.patina, fg: color.onPatina, border: "transparent", ripple: "#ffffff33" },
   tonal: { bg: color.patinaContainer, fg: color.onPatinaContainer, border: "transparent", ripple: "#ffffff1f" },
   outlined: { bg: "transparent", fg: color.text, border: color.textDim, ripple: "#ffffff1f" },
-  text: { bg: "transparent", fg: color.onPatinaContainer, border: "transparent", ripple: "#ffffff1f" },
+  quietTonal: { bg: color.quietContainer, fg: color.quietPatina, border: "transparent", ripple: "#ffffff14" },
+  quietOutlined: { bg: "transparent", fg: color.quiet, border: color.seam, ripple: "#ffffff14" },
 };
 
 export function Button({ label, onPress, variant = "filled", size = "medium", icon, disabled, style }: ButtonProps) {
@@ -82,7 +83,7 @@ export function ListRow({ label, value, onPress }: { label: string; value: strin
       style={styles.row}
     >
       <Text style={[type.bodySmall, styles.rowLabel]}>{label}</Text>
-      <Text style={[type.body, styles.rowValue]} numberOfLines={1}>
+      <Text style={[type.body, styles.rowValue]} numberOfLines={2}>
         {value}
       </Text>
     </Pressable>
@@ -185,6 +186,7 @@ const styles = StyleSheet.create({
   row: {
     minHeight: 64,
     paddingHorizontal: space.lg,
+    paddingVertical: space.sm,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",

@@ -16,6 +16,10 @@ export const color = {
   track: "#746A5B",
   /** The running time: dimmer than text, for dark-adapted eyes. */
   timeRunning: "#A1978A",
+  /** Controls on the running screen: readable, but dimmer than the time. */
+  quiet: "#877D6E",
+  quietPatina: "#6F8C7F",
+  quietContainer: "#18201B",
   patina: "#5E8C7A",
   onPatina: "#0C1411",
   patinaContainer: "#1F2E28",
