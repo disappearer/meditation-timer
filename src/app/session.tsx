@@ -125,7 +125,8 @@ function Summary({ engine, state, clock }: { engine: SessionEngine; state: Sessi
   const result = state.result;
   const planned = state.timing.durationSec * 1000;
   const partial = result?.partial ?? false;
-  const meditated = result ? result.meditatedMs : planned;
+  // Until Done there is no result yet: the total follows the overtime switch.
+  const meditated = result ? result.meditatedMs : planned + (askOvertime && countOvertime ? clock.overtimeMs : 0);
 
   const done = () => {
     if (state.phase === "summary") engine.confirm(askOvertime ? countOvertime : false);
