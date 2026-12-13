@@ -1,5 +1,5 @@
 import Slider from "@react-native-community/slider";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ComponentProps } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { VolumeManager } from "react-native-volume-manager";
 
@@ -93,12 +93,12 @@ export function IntervalSheet({ visible, onClose }: SheetProps) {
       <View style={styles.chips}>
         <Chip label="Off" selected={bells.mode === "off"} onPress={() => setBells({ mode: "off" })} />
         <Chip
-          label="Number of bells"
+          label="By number"
           selected={bells.mode === "count"}
           onPress={() => setBells({ mode: "count", count: bells.mode === "count" ? bells.count : 2 })}
         />
         <Chip
-          label="Every few minutes"
+          label="By time"
           selected={bells.mode === "every"}
           onPress={() => setBells({ mode: "every", everySec: bells.mode === "every" ? bells.everySec : 300 })}
         />
@@ -174,6 +174,14 @@ export function VolumeSheet({ visible, onClose }: SheetProps) {
     return () => sub.remove();
   }, [visible]);
 
+  // The listener only reports changes made outside the app, and the phone rounds to its own
+  // volume steps, so read the result back.
+  const changeDevice = async (value: number) => {
+    setDevice(value);
+    await VolumeManager.setVolume(value, { type: "music" });
+    setDevice((await VolumeManager.getVolume()).volume);
+  };
+
   const sources: Record<GainKey, number | null> = {
     start: setup.timer.startBell ? bellSource(setup.timer.startBell) : null,
     interval: setup.timer.intervalBells.mode !== "off" && setup.timer.intervalBell ? bellSource(setup.timer.intervalBell) : null,
@@ -195,15 +203,11 @@ export function VolumeSheet({ visible, onClose }: SheetProps) {
     <Sheet visible={visible} onClose={closeAndStop(onClose)} title="Volume">
       <SectionLabel>{`Device volume · ${Math.round(device * 100)}%`}</SectionLabel>
       <View style={styles.sliderRow}>
-        <Slider
-          style={styles.slider}
+        <VolumeSlider
           value={device}
           minimumValue={0}
           maximumValue={1}
-          onSlidingComplete={(v) => VolumeManager.setVolume(v, { type: "music" })}
-          minimumTrackTintColor={color.patina}
-          maximumTrackTintColor={color.seam}
-          thumbTintColor={color.patina}
+          onSlidingComplete={(v) => void changeDevice(v)}
           accessibilityLabel="Device volume"
         />
       </View>
@@ -214,17 +218,13 @@ export function VolumeSheet({ visible, onClose }: SheetProps) {
           <View key={key} style={!source && styles.disabled}>
             <SectionLabel>{source ? `${labels[key]} · ${Math.round(setup.gains[key] * 100)}%` : `${labels[key]} · off`}</SectionLabel>
             <View style={styles.sliderRow}>
-              <Slider
-                style={styles.slider}
+              <VolumeSlider
                 value={setup.gains[key]}
                 disabled={!source}
                 minimumValue={0}
                 maximumValue={1}
                 onValueChange={(v) => setPreviewVolume(v)}
                 onSlidingComplete={(v) => setGain(key, v)}
-                minimumTrackTintColor={color.patina}
-                maximumTrackTintColor={color.seam}
-                thumbTintColor={color.patina}
                 accessibilityLabel={`${labels[key]} volume`}
               />
               {source && (
@@ -243,6 +243,25 @@ export function VolumeSheet({ visible, onClose }: SheetProps) {
   );
 }
 
+/**
+ * Android draws the unfilled track at about a quarter opacity whatever its tint, which is
+ * nearly invisible on a sheet, so it is drawn here behind a transparent one.
+ */
+function VolumeSlider(props: ComponentProps<typeof Slider>) {
+  return (
+    <View style={styles.slider}>
+      <View style={styles.track} pointerEvents="none" />
+      <Slider
+        {...props}
+        style={styles.sliderInput}
+        minimumTrackTintColor={color.patina}
+        maximumTrackTintColor="transparent"
+        thumbTintColor={color.patina}
+      />
+    </View>
+  );
+}
+
 function closeAndStop(onClose: () => void) {
   return () => {
     stopPreview();
@@ -254,6 +273,9 @@ const styles = StyleSheet.create({
   chips: { flexDirection: "row", flexWrap: "wrap", gap: space.sm, paddingHorizontal: space.lg, paddingVertical: space.md },
   help: { color: color.textDim, paddingHorizontal: space.lg, paddingBottom: space.sm },
   sliderRow: { flexDirection: "row", alignItems: "center", paddingHorizontal: space.md, minHeight: 48 },
-  slider: { flex: 1, height: 48 },
+  slider: { flex: 1, height: 48, justifyContent: "center" },
+  sliderInput: { height: 48 },
+  // 16dp is the native slider's own inset for its thumb.
+  track: { position: "absolute", left: 16, right: 16, height: 2, backgroundColor: color.track },
   disabled: { opacity: 0.5 },
 });

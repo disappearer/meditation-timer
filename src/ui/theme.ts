@@ -10,8 +10,10 @@ export const color = {
   surfaceHigh: "#28211A",
   seam: "#2E261D",
   text: "#D2C9BB",
-  /** Secondary text; 4.6:1 on ground. */
-  textDim: "#8E8475",
+  /** Secondary text; at least 4.5:1 on ground, sheets and dialogs. */
+  textDim: "#9A907F",
+  /** Unfilled slider track; at least 3:1 on sheets. */
+  track: "#746A5B",
   /** The running time: dimmer than text, for dark-adapted eyes. */
   timeRunning: "#A1978A",
   patina: "#5E8C7A",

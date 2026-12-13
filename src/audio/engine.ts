@@ -161,7 +161,7 @@ export class SessionEngine {
 
   dispose(): void {
     this.endAudio();
-    for (const player of Object.values(this.bells)) player?.remove();
+    for (const player of Object.values(this.bells)) if (player) freePlayer(player);
     this.bells = {};
     this.listeners.clear();
   }
@@ -232,7 +232,7 @@ export class SessionEngine {
     if (this.loop) {
       this.loop.pause();
       this.loop.setActiveForLockScreen(false);
-      this.loop.remove();
+      freePlayer(this.loop);
       this.loop = null;
     }
   }
@@ -275,6 +275,15 @@ export class SessionEngine {
   }
 }
 
+/**
+ * remove() only unregisters a player. Without release() the native player and its Android
+ * media session stay open until garbage collection.
+ */
+function freePlayer(player: AudioPlayer): void {
+  player.remove();
+  player.release();
+}
+
 let notificationsSetUp: Promise<boolean> | null = null;
 
 /** Asks for notification permission and creates the channel, once per app run. */
@@ -292,7 +301,8 @@ function notificationsReady(): Promise<boolean> {
     await Notifications.setNotificationChannelAsync(END_CHANNEL, {
       name: "Session end",
       importance: AndroidImportance.HIGH,
-      sound: "default",
+      // No `sound`: the channel then uses the phone's notification sound. Naming "default"
+      // here makes expo-notifications look for a custom file and log an error.
     });
     const { granted } = await Notifications.requestPermissionsAsync();
     return granted;

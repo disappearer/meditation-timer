@@ -129,6 +129,7 @@ export function Chip({ label, selected, onPress }: { label: string; selected: bo
       accessibilityState={{ selected }}
       onPress={onPress}
       android_ripple={{ color: "#ffffff1f" }}
+      hitSlop={4}
       style={[styles.chip, selected && styles.chipSelected]}
     >
       {selected && <MaterialCommunityIcons name="check" size={18} color={color.onPatinaContainer} />}
