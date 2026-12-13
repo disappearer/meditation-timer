@@ -21,7 +21,7 @@ const buttonColors = {
   tonal: { bg: color.patinaContainer, fg: color.onPatinaContainer, border: "transparent", ripple: "#ffffff1f" },
   outlined: { bg: "transparent", fg: color.text, border: color.textDim, ripple: "#ffffff1f" },
   quietTonal: { bg: color.quietContainer, fg: color.quietPatina, border: "transparent", ripple: "#ffffff14" },
-  quietOutlined: { bg: "transparent", fg: color.quiet, border: color.seam, ripple: "#ffffff14" },
+  quietOutlined: { bg: "transparent", fg: color.quiet, border: color.track, ripple: "#ffffff14" },
 };
 
 export function Button({ label, onPress, variant = "filled", size = "medium", icon, disabled, style }: ButtonProps) {

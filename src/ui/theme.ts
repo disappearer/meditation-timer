@@ -12,7 +12,7 @@ export const color = {
   text: "#D2C9BB",
   /** Secondary text; at least 4.5:1 on ground, sheets and dialogs. */
   textDim: "#9A907F",
-  /** Unfilled slider track; at least 3:1 on sheets. */
+  /** Quiet outlines and unfilled tracks; at least 3:1 on ground and sheets. */
   track: "#746A5B",
   /** The running time: dimmer than text, for dark-adapted eyes. */
   timeRunning: "#A1978A",

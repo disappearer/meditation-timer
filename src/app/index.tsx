@@ -23,6 +23,9 @@ import { color, space, type } from "@/ui/theme";
 
 type SheetName = "duration" | "warmup" | "ambient" | "interval" | "bells" | "volume";
 
+/** Keeps a name in one piece, so that a row value wraps between names rather than inside one. */
+const unbroken = (name: string) => name.replaceAll(" ", "\u00A0");
+
 export default function SetupScreen() {
   const insets = useSafeAreaInsets();
   const setup = useSetup();
@@ -35,7 +38,7 @@ export default function SetupScreen() {
     router.push("/session");
   };
 
-  const bells = `${soundLabel(BELL_SOUNDS, timer.startBell)} / ${soundLabel(BELL_SOUNDS, timer.endBell)}`;
+  const bells = `${soundLabel(BELL_SOUNDS, timer.startBell)} / ${unbroken(soundLabel(BELL_SOUNDS, timer.endBell))}`;
 
   return (
     <View style={[styles.screen, { paddingTop: insets.top }]}>

@@ -15,9 +15,12 @@ const INK = { start: color.bronze, interval: color.patina, end: color.ash } as c
 const TAIL_LENGTH = { start: 110, interval: 80, end: 0 } as const;
 /** Space left between a tail and the next strike. */
 const TAIL_GAP = 6;
-/** The curve is drawn in columns of whole pixels, so that they join without seams. */
-const COLUMN = 3 / PixelRatio.get();
-const LINE = 1.25;
+/** Device pixels per dp. */
+const PX = PixelRatio.get();
+/** Widest column of a tail, in pixels. */
+const MAX_COLUMN = 4;
+/** Thickness of a tail: whole pixels, about 1 dp. */
+const LINE = Math.round(PX) / PX;
 
 /**
  * The session drawn as the sound it will make: a dashed warm-up, then a baseline with every bell
@@ -91,31 +94,40 @@ function Strike({ strike, room }: { strike: StripStrike; room: number }) {
   );
 }
 
-/** One thin line falling from the top of the strike to the baseline, like a bell dying away. */
+/**
+ * One thin line falling from the top of the strike to the baseline, fading out like a bell dying
+ * away. Drawn in pixel-wide columns where it is steep and slightly wider ones where it is flat.
+ */
 function Tail({ left, height, length, ink }: { left: number; height: number; length: number; ink: string }) {
-  const columns = Math.max(0, Math.floor(length / COLUMN));
-  const y = (i: number) => {
-    const t = i / columns;
-    return height * Math.exp(-4 * t) * (1 - t);
+  const end = Math.floor(length * PX);
+  const y = (px: number) => {
+    const t = px / end;
+    return (height - LINE) * Math.exp(-4 * t) * (1 - t);
   };
-  return (
-    <>
-      {Array.from({ length: columns }, (_, i) => (
-        <View
-          key={i}
-          style={[
-            styles.tail,
-            {
-              left: left + i * COLUMN,
-              top: BASELINE + 1 - y(i),
-              height: Math.max(LINE, y(i) - y(i + 1) + LINE / 2),
-              backgroundColor: ink,
-            },
-          ]}
-        />
-      ))}
-    </>
-  );
+  const columns = [];
+  for (let px = 0; px < end; ) {
+    const slope = (y(px) - y(px + 1)) * PX;
+    const step = Math.min(end - px, MAX_COLUMN, Math.max(1, Math.floor(1 / slope)));
+    columns.push(
+      <View
+        key={px}
+        style={[
+          styles.tail,
+          {
+            left: left + px / PX,
+            width: step / PX,
+            top: BASELINE + 1 - LINE - y(px),
+            // Keeps the line equally thick where it is steep, without passing the baseline.
+            height: Math.min(LINE * Math.hypot(1, slope), LINE + y(px)),
+            opacity: 1 - (px / end) ** 3,
+            backgroundColor: ink,
+          },
+        ]}
+      />,
+    );
+    px += step;
+  }
+  return <>{columns}</>;
 }
 
 function Dashes({ from, to }: { from: number; to: number }) {
@@ -142,6 +154,6 @@ const styles = StyleSheet.create({
   cap: { position: "absolute", top: BASELINE - 8, width: 2, height: 9, backgroundColor: color.textDim },
   dash: { position: "absolute", top: BASELINE, width: 3, height: 1, backgroundColor: color.textDim },
   strike: { position: "absolute" },
-  tail: { position: "absolute", width: COLUMN },
+  tail: { position: "absolute" },
   label: { position: "absolute", top: LABEL_TOP, color: color.textDim },
 });
