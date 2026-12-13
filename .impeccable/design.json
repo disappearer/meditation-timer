@@ -1,0 +1,510 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T06:14:22Z",
+  "title": "Design System: Meditation Timer",
+  "extensions": {
+    "colorMeta": {
+      "patina": {
+        "role": "primary",
+        "displayName": "Verdigris Patina",
+        "canonical": "#5E8C7A",
+        "tonalRamp": [
+          "oklch(15% 0.025 168)",
+          "oklch(26% 0.043 168)",
+          "oklch(38% 0.057 168)",
+          "oklch(49% 0.057 168)",
+          "oklch(61% 0.057 168)",
+          "oklch(72% 0.053 168)",
+          "oklch(84% 0.031 168)",
+          "oklch(95% 0.010 168)"
+        ]
+      },
+      "onPatina": {
+        "role": "primary",
+        "displayName": "Patina Ink",
+        "canonical": "#0C1411",
+        "tonalRamp": [
+          "oklch(15% 0.006 170)",
+          "oklch(26% 0.010 170)",
+          "oklch(38% 0.014 170)",
+          "oklch(49% 0.014 170)",
+          "oklch(61% 0.014 170)",
+          "oklch(72% 0.013 170)",
+          "oklch(84% 0.007 170)",
+          "oklch(95% 0.002 170)"
+        ]
+      },
+      "patinaContainer": {
+        "role": "primary",
+        "displayName": "Deep Patina",
+        "canonical": "#1F2E28",
+        "tonalRamp": [
+          "oklch(15% 0.010 168)",
+          "oklch(26% 0.017 168)",
+          "oklch(38% 0.023 168)",
+          "oklch(49% 0.023 168)",
+          "oklch(61% 0.023 168)",
+          "oklch(72% 0.021 168)",
+          "oklch(84% 0.013 168)",
+          "oklch(95% 0.004 168)"
+        ]
+      },
+      "onPatinaContainer": {
+        "role": "primary",
+        "displayName": "Pale Patina",
+        "canonical": "#A9CDBE",
+        "tonalRamp": [
+          "oklch(15% 0.019 168)",
+          "oklch(26% 0.033 168)",
+          "oklch(38% 0.044 168)",
+          "oklch(49% 0.044 168)",
+          "oklch(61% 0.044 168)",
+          "oklch(72% 0.041 168)",
+          "oklch(84% 0.024 168)",
+          "oklch(95% 0.007 168)"
+        ]
+      },
+      "bronze": {
+        "role": "secondary",
+        "displayName": "Struck Bronze",
+        "canonical": "#A27B4C",
+        "tonalRamp": [
+          "oklch(15% 0.034 71)",
+          "oklch(26% 0.060 71)",
+          "oklch(38% 0.080 71)",
+          "oklch(49% 0.080 71)",
+          "oklch(61% 0.080 71)",
+          "oklch(72% 0.074 71)",
+          "oklch(84% 0.044 71)",
+          "oklch(95% 0.013 71)"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Bronze Ground",
+        "canonical": "#14110C",
+        "tonalRamp": [
+          "oklch(15% 0.005 80)",
+          "oklch(26% 0.008 80)",
+          "oklch(38% 0.011 80)",
+          "oklch(49% 0.011 80)",
+          "oklch(61% 0.011 80)",
+          "oklch(72% 0.010 80)",
+          "oklch(84% 0.006 80)",
+          "oklch(95% 0.002 80)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Raised Bronze",
+        "canonical": "#1E1913",
+        "tonalRamp": [
+          "oklch(15% 0.006 72)",
+          "oklch(26% 0.010 72)",
+          "oklch(38% 0.014 72)",
+          "oklch(49% 0.014 72)",
+          "oklch(61% 0.014 72)",
+          "oklch(72% 0.013 72)",
+          "oklch(84% 0.008 72)",
+          "oklch(95% 0.002 72)"
+        ]
+      },
+      "surfaceHigh": {
+        "role": "neutral",
+        "displayName": "High Bronze",
+        "canonical": "#28211A",
+        "tonalRamp": [
+          "oklch(15% 0.007 67)",
+          "oklch(26% 0.013 67)",
+          "oklch(38% 0.017 67)",
+          "oklch(49% 0.017 67)",
+          "oklch(61% 0.017 67)",
+          "oklch(72% 0.015 67)",
+          "oklch(84% 0.009 67)",
+          "oklch(95% 0.003 67)"
+        ]
+      },
+      "seam": {
+        "role": "neutral",
+        "displayName": "Seam",
+        "canonical": "#2E261D",
+        "tonalRamp": [
+          "oklch(15% 0.009 70)",
+          "oklch(26% 0.015 70)",
+          "oklch(38% 0.020 70)",
+          "oklch(49% 0.020 70)",
+          "oklch(61% 0.020 70)",
+          "oklch(72% 0.018 70)",
+          "oklch(84% 0.011 70)",
+          "oklch(95% 0.003 70)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Ash",
+        "canonical": "#D2C9BB",
+        "tonalRamp": [
+          "oklch(15% 0.009 79)",
+          "oklch(26% 0.016 79)",
+          "oklch(38% 0.022 79)",
+          "oklch(49% 0.022 79)",
+          "oklch(61% 0.022 79)",
+          "oklch(72% 0.020 79)",
+          "oklch(84% 0.012 79)",
+          "oklch(95% 0.004 79)"
+        ]
+      },
+      "ash": {
+        "role": "neutral",
+        "displayName": "Ash (ending bell)",
+        "canonical": "#D2C9BB",
+        "tonalRamp": [
+          "oklch(15% 0.009 79)",
+          "oklch(26% 0.016 79)",
+          "oklch(38% 0.022 79)",
+          "oklch(49% 0.022 79)",
+          "oklch(61% 0.022 79)",
+          "oklch(72% 0.020 79)",
+          "oklch(84% 0.012 79)",
+          "oklch(95% 0.004 79)"
+        ]
+      },
+      "textDim": {
+        "role": "neutral",
+        "displayName": "Dim Ash",
+        "canonical": "#9A907F",
+        "tonalRamp": [
+          "oklch(15% 0.012 81)",
+          "oklch(26% 0.021 81)",
+          "oklch(38% 0.027 81)",
+          "oklch(49% 0.027 81)",
+          "oklch(61% 0.027 81)",
+          "oklch(72% 0.025 81)",
+          "oklch(84% 0.015 81)",
+          "oklch(95% 0.005 81)"
+        ]
+      },
+      "track": {
+        "role": "neutral",
+        "displayName": "Quiet Line",
+        "canonical": "#746A5B",
+        "tonalRamp": [
+          "oklch(15% 0.011 78)",
+          "oklch(26% 0.020 78)",
+          "oklch(38% 0.026 78)",
+          "oklch(49% 0.026 78)",
+          "oklch(61% 0.026 78)",
+          "oklch(72% 0.024 78)",
+          "oklch(84% 0.014 78)",
+          "oklch(95% 0.004 78)"
+        ]
+      },
+      "timeRunning": {
+        "role": "neutral",
+        "displayName": "Running Time",
+        "canonical": "#A1978A",
+        "tonalRamp": [
+          "oklch(15% 0.009 75)",
+          "oklch(26% 0.017 75)",
+          "oklch(38% 0.022 75)",
+          "oklch(49% 0.022 75)",
+          "oklch(61% 0.022 75)",
+          "oklch(72% 0.021 75)",
+          "oklch(84% 0.012 75)",
+          "oklch(95% 0.004 75)"
+        ]
+      },
+      "quiet": {
+        "role": "neutral",
+        "displayName": "Quiet Ash",
+        "canonical": "#877D6E",
+        "tonalRamp": [
+          "oklch(15% 0.011 78)",
+          "oklch(26% 0.019 78)",
+          "oklch(38% 0.025 78)",
+          "oklch(49% 0.025 78)",
+          "oklch(61% 0.025 78)",
+          "oklch(72% 0.023 78)",
+          "oklch(84% 0.014 78)",
+          "oklch(95% 0.004 78)"
+        ]
+      },
+      "quietPatina": {
+        "role": "primary",
+        "displayName": "Quiet Patina",
+        "canonical": "#6F8C7F",
+        "tonalRamp": [
+          "oklch(15% 0.016 166)",
+          "oklch(26% 0.029 166)",
+          "oklch(38% 0.038 166)",
+          "oklch(49% 0.038 166)",
+          "oklch(61% 0.038 166)",
+          "oklch(72% 0.036 166)",
+          "oklch(84% 0.021 166)",
+          "oklch(95% 0.006 166)"
+        ]
+      },
+      "quietContainer": {
+        "role": "primary",
+        "displayName": "Quiet Container",
+        "canonical": "#18201B",
+        "tonalRamp": [
+          "oklch(15% 0.006 158)",
+          "oklch(26% 0.011 158)",
+          "oklch(38% 0.015 158)",
+          "oklch(49% 0.015 158)",
+          "oklch(61% 0.015 158)",
+          "oklch(72% 0.014 158)",
+          "oklch(84% 0.008 158)",
+          "oklch(95% 0.003 158)"
+        ]
+      },
+      "scrim": {
+        "role": "neutral",
+        "displayName": "Scrim",
+        "canonical": "rgba(5, 4, 3, 0.72)",
+        "tonalRamp": [
+          "oklch(15% 0.002 71)",
+          "oklch(26% 0.004 71)",
+          "oklch(38% 0.005 71)",
+          "oklch(49% 0.005 71)",
+          "oklch(61% 0.005 71)",
+          "oklch(72% 0.005 71)",
+          "oklch(84% 0.003 71)",
+          "oklch(95% 0.001 71)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "timeRunning": {
+        "displayName": "Running time",
+        "purpose": "The time during a session; shrinks to fit one line."
+      },
+      "timeSetup": {
+        "displayName": "Setup time",
+        "purpose": "The one large time on setup and summary."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Summary heading, dialog titles, stepper values."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "App bar and sheet titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Row values and radio labels."
+      },
+      "bodySmall": {
+        "displayName": "Small body",
+        "purpose": "Row labels, help text, notes and dialog text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, chips, section labels, running-time note."
+      },
+      "labelLarge": {
+        "displayName": "Large label",
+        "purpose": "Large buttons; set in controls.tsx, not in theme.ts."
+      },
+      "labelSmall": {
+        "displayName": "Small label",
+        "purpose": "Times under the resonance strip."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "sheet-open",
+        "value": "320ms Easing.out(Easing.exp)",
+        "purpose": "Sheet slides up by its own height."
+      },
+      {
+        "name": "sheet-close",
+        "value": "200ms Easing.in(Easing.quad)",
+        "purpose": "Sheet slides down."
+      },
+      {
+        "name": "scrim",
+        "value": "200ms, default easing",
+        "purpose": "Sheet scrim fades in and out."
+      },
+      {
+        "name": "sheet-settle",
+        "value": "200ms Easing.out(Easing.cubic)",
+        "purpose": "An incomplete drag returns to place."
+      },
+      {
+        "name": "dialog-rise",
+        "value": "280ms Easing.out(Easing.exp), 16dp",
+        "purpose": "Dialog rises and fades in, with the system modal fade."
+      },
+      {
+        "name": "screen",
+        "value": "native stack fade",
+        "purpose": "Screen changes."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0ms",
+        "purpose": "Sheet open, close and scrim are instant and the dialog doesn't rise. Not applied in code to the drag settle, the modal fade or the screen fade."
+      }
+    ],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Filled Button (large)",
+      "kind": "button",
+      "refersTo": "button-filled-large",
+      "description": "The one main action at the bottom of a screen. The hover, focus and active tint stands in for the Android ripple.",
+      "html": "<button class=\"ds-filled\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5.14V19.14L19 12.14Z\"/></svg>Start</button>",
+      "css": ".ds-filled { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 64px; padding: 0 24px; border: 1px solid transparent; border-radius: 32px; background: #5E8C7A; color: #0C1411; font-family: Roboto, sans-serif; font-size: 18px; font-weight: 500; letter-spacing: 0.1px; } .ds-filled:hover, .ds-filled:focus-visible, .ds-filled:active { box-shadow: inset 0 0 0 99px rgba(255,255,255,0.2); } .ds-filled { width: 100%; }"
+    },
+    {
+      "name": "Tonal Button",
+      "kind": "button",
+      "refersTo": "button-tonal",
+      "description": "The second safe choice. The hover, focus and active tint stands in for the Android ripple.",
+      "html": "<button class=\"ds-tonal\">Continue meditating</button>",
+      "css": ".ds-tonal { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border: 1px solid transparent; border-radius: 24px; background: #1F2E28; color: #A9CDBE; font-family: Roboto, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0.1px; } .ds-tonal:hover, .ds-tonal:focus-visible, .ds-tonal:active { box-shadow: inset 0 0 0 99px rgba(255,255,255,0.12); }"
+    },
+    {
+      "name": "Outlined Button",
+      "kind": "button",
+      "refersTo": "button-outlined",
+      "description": "The choice set apart, such as a destructive one. The hover, focus and active tint stands in for the Android ripple.",
+      "html": "<button class=\"ds-outlined\">Discard</button>",
+      "css": ".ds-outlined { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border: 1px solid #9A907F; border-radius: 24px; background: transparent; color: #D2C9BB; font-family: Roboto, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0.1px; } .ds-outlined:hover, .ds-outlined:focus-visible, .ds-outlined:active { box-shadow: inset 0 0 0 99px rgba(255,255,255,0.12); }"
+    },
+    {
+      "name": "Quiet Session Controls",
+      "kind": "button",
+      "refersTo": "button-quiet-tonal",
+      "description": "Pause and Stop, on the running screen only. The hover, focus and active tint stands in for the Android ripple.",
+      "html": "<div class=\"ds-quiet\"><button class=\"ds-quiet-tonal\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M14 19H18V5H14M6 19H10V5H6Z\"/></svg>Pause</button><button class=\"ds-quiet-outlined\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M18 18H6V6H18Z\"/></svg>Stop</button></div>",
+      "css": ".ds-quiet { display: flex; gap: 16px; padding: 16px 24px; background: #14110C; } .ds-quiet button { flex: 1; } .ds-quiet-tonal { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border: 1px solid transparent; border-radius: 24px; background: #18201B; color: #6F8C7F; font-family: Roboto, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0.1px; } .ds-quiet-tonal:hover, .ds-quiet-tonal:focus-visible, .ds-quiet-tonal:active { box-shadow: inset 0 0 0 99px rgba(255,255,255,0.08); } .ds-quiet-outlined { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border: 1px solid #746A5B; border-radius: 24px; background: transparent; color: #877D6E; font-family: Roboto, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0.1px; } .ds-quiet-outlined:hover, .ds-quiet-outlined:focus-visible, .ds-quiet-outlined:active { box-shadow: inset 0 0 0 99px rgba(255,255,255,0.08); }"
+    },
+    {
+      "name": "List Row",
+      "kind": "custom",
+      "refersTo": "list-row",
+      "description": "A setting and its current value; opens a sheet. The hover, focus and active tint stands in for the Android ripple.",
+      "html": "<button class=\"ds-row\"><span class=\"ds-row-label\">Interval bells</span><span class=\"ds-row-value\">2 bells · Test bell</span></button>",
+      "css": ".ds-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 64px; padding: 8px 24px; border: 0; border-bottom: 1px solid #2E261D; background: #14110C; font-family: Roboto, sans-serif; } .ds-row-label { color: #9A907F; font-size: 14px; } .ds-row-value { color: #D2C9BB; font-size: 16px; text-align: right; font-variant-numeric: tabular-nums; } .ds-row:hover, .ds-row:focus-visible, .ds-row:active { box-shadow: inset 0 0 0 99px rgba(255,255,255,0.08); }"
+    },
+    {
+      "name": "Choice Chips",
+      "kind": "chip",
+      "refersTo": "chip-selected",
+      "description": "One choice from a few short options; the selected one has a check mark. The hover, focus and active tint stands in for the Android ripple.",
+      "html": "<div class=\"ds-chips\" role=\"radiogroup\" aria-label=\"Interval bells\"><button class=\"ds-chip\" role=\"radio\" aria-checked=\"false\">Off</button><button class=\"ds-chip ds-chip-on\" role=\"radio\" aria-checked=\"true\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M21 7L9 19L3.5 13.5L4.91 12.09L9 16.17L19.59 5.59Z\"/></svg>By number</button><button class=\"ds-chip\" role=\"radio\" aria-checked=\"false\">By time</button></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 24px; background: #1E1913; } .ds-chip { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 16px; border: 1px solid #9A907F; border-radius: 8px; background: transparent; color: #D2C9BB; font-family: Roboto, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0.1px; } .ds-chip-on { background: #1F2E28; border-color: #1F2E28; color: #A9CDBE; } .ds-chip:hover, .ds-chip:focus-visible, .ds-chip:active { box-shadow: inset 0 0 0 99px rgba(255,255,255,0.12); }"
+    },
+    {
+      "name": "Stepper",
+      "kind": "input",
+      "refersTo": "icon-button",
+      "description": "Whole-number settings; the value includes its unit. The hover, focus and active tint stands in for the Android ripple.",
+      "html": "<div class=\"ds-stepper\"><button class=\"ds-step\" aria-label=\"Less minutes\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M19 13H5V11H19Z\"/></svg></button><span class=\"ds-step-value\">15 min</span><button class=\"ds-step\" aria-label=\"More minutes\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M19 13H13V19H11V13H5V11H11V5H13V11H19Z\"/></svg></button></div>",
+      "css": ".ds-stepper { display: flex; align-items: center; justify-content: center; gap: 16px; background: #1E1913; } .ds-step { display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 24px; background: transparent; color: #D2C9BB; } .ds-step:hover, .ds-step:focus-visible, .ds-step:active { background: rgba(255,255,255,0.12); } .ds-step-value { min-width: 120px; text-align: center; color: #D2C9BB; font-family: Roboto, sans-serif; font-size: 24px; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Bottom Sheet with Radio Rows",
+      "kind": "custom",
+      "refersTo": "sheet",
+      "description": "Changes a setting; choices apply at once. Test noise is a placeholder sound. The hover, focus and active tint stands in for the Android ripple.",
+      "html": "<div class=\"ds-sheet\"><div class=\"ds-handle\"></div><div class=\"ds-sheet-title\">Ambient sound</div><div role=\"radiogroup\" aria-label=\"Ambient sound\"><button class=\"ds-radio\" role=\"radio\" aria-checked=\"false\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 20A8 8 0 0 1 4 12A8 8 0 0 1 12 4A8 8 0 0 1 20 12A8 8 0 0 1 12 20M12 2A10 10 0 0 0 2 12A10 10 0 0 0 12 22A10 10 0 0 0 22 12A10 10 0 0 0 12 2\"/></svg>None</button><button class=\"ds-radio ds-radio-on\" role=\"radio\" aria-checked=\"true\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 20A8 8 0 0 1 4 12A8 8 0 0 1 12 4A8 8 0 0 1 20 12A8 8 0 0 1 12 20M12 2A10 10 0 0 0 2 12A10 10 0 0 0 12 22A10 10 0 0 0 22 12A10 10 0 0 0 12 2M12 7A5 5 0 0 0 7 12A5 5 0 0 0 12 17A5 5 0 0 0 17 12A5 5 0 0 0 12 7Z\"/></svg>Test noise</button></div></div>",
+      "css": ".ds-sheet { padding-bottom: 16px; border-radius: 28px 28px 0 0; background: #1E1913; color: #D2C9BB; font-family: Roboto, sans-serif; overflow: hidden; } .ds-handle { width: 32px; height: 4px; margin: 16px auto 8px; border-radius: 2px; background: #9A907F; } .ds-sheet-title { padding: 16px 24px; font-size: 22px; } .ds-radio { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 56px; padding: 0 24px; border: 0; background: transparent; color: #D2C9BB; font-family: Roboto, sans-serif; font-size: 16px; } .ds-radio svg { color: #9A907F; } .ds-radio-on svg { color: #5E8C7A; } .ds-radio:hover, .ds-radio:focus-visible, .ds-radio:active { background: rgba(255,255,255,0.08); }"
+    },
+    {
+      "name": "Dialog",
+      "kind": "custom",
+      "refersTo": "dialog",
+      "description": "A decision that must interrupt: safe choices first, the destructive one apart. The hover, focus and active tint stands in for the Android ripple.",
+      "html": "<div class=\"ds-dialog\" role=\"dialog\" aria-label=\"Stop the session?\"><div class=\"ds-dialog-title\">Stop the session?</div><p class=\"ds-dialog-body\">You've meditated 0:10 of 1:00. Keep it as a session, or discard it?</p><div class=\"ds-dialog-actions\"><button class=\"ds-d-filled\">Keep 0:10</button><button class=\"ds-d-tonal\">Continue meditating</button><span class=\"ds-d-space\"></span><button class=\"ds-d-outlined\">Discard</button></div></div>",
+      "css": ".ds-dialog { padding: 24px; border-radius: 28px; background: #28211A; font-family: Roboto, sans-serif; } .ds-dialog-title { color: #D2C9BB; font-size: 24px; } .ds-dialog-body { margin: 16px 0 0; color: #9A907F; font-size: 14px; line-height: 20px; } .ds-dialog-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 24px; } .ds-d-space { height: 16px; } .ds-d-filled { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border: 1px solid transparent; border-radius: 24px; background: #5E8C7A; color: #0C1411; font-family: Roboto, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0.1px; } .ds-d-filled:hover, .ds-d-filled:focus-visible, .ds-d-filled:active { box-shadow: inset 0 0 0 99px rgba(255,255,255,0.2); } .ds-d-tonal { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border: 1px solid transparent; border-radius: 24px; background: #1F2E28; color: #A9CDBE; font-family: Roboto, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0.1px; } .ds-d-tonal:hover, .ds-d-tonal:focus-visible, .ds-d-tonal:active { box-shadow: inset 0 0 0 99px rgba(255,255,255,0.12); } .ds-d-outlined { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border: 1px solid #9A907F; border-radius: 24px; background: transparent; color: #D2C9BB; font-family: Roboto, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0.1px; } .ds-d-outlined:hover, .ds-d-outlined:focus-visible, .ds-d-outlined:active { box-shadow: inset 0 0 0 99px rgba(255,255,255,0.12); }"
+    },
+    {
+      "name": "Resonance Strip",
+      "kind": "custom",
+      "description": "The session's bells on a time axis: 15 minutes, a 15 s warm-up and two interval bells. Static.",
+      "html": "<svg class=\"ds-strip\" viewBox=\"0 0 363 72\" role=\"img\" aria-label=\"Session bells: starting bell at 0:00, interval bell at 5:00, interval bell at 10:00, ending bell at 15:00\"><path d=\"M4 44.5H28\" stroke=\"#9A907F\" stroke-dasharray=\"3 3\"/><path d=\"M28 44.5H359\" stroke=\"#2E261D\"/><path d=\"M28.0 9.0 L30.6 13.2\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"1.00\"/><path d=\"M30.6 13.2 L33.2 17.0\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"1.00\"/><path d=\"M33.2 17.0 L35.8 20.3\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"1.00\"/><path d=\"M35.8 20.3 L38.4 23.3\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"1.00\"/><path d=\"M38.4 23.3 L41.0 25.9\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"1.00\"/><path d=\"M41.0 25.9 L43.6 28.2\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"1.00\"/><path d=\"M43.6 28.2 L46.3 30.3\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"1.00\"/><path d=\"M46.3 30.3 L48.9 32.1\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.99\"/><path d=\"M48.9 32.1 L51.5 33.7\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.99\"/><path d=\"M51.5 33.7 L54.1 35.1\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.99\"/><path d=\"M54.1 35.1 L56.7 36.3\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.98\"/><path d=\"M56.7 36.3 L59.3 37.4\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.98\"/><path d=\"M59.3 37.4 L61.9 38.4\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.97\"/><path d=\"M61.9 38.4 L64.5 39.2\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.97\"/><path d=\"M64.5 39.2 L67.1 40.0\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.96\"/><path d=\"M67.1 40.0 L69.7 40.6\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.95\"/><path d=\"M69.7 40.6 L72.3 41.2\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.94\"/><path d=\"M72.3 41.2 L74.9 41.7\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.92\"/><path d=\"M74.9 41.7 L77.6 42.2\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.91\"/><path d=\"M77.6 42.2 L80.2 42.6\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.89\"/><path d=\"M80.2 42.6 L82.8 42.9\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.88\"/><path d=\"M82.8 42.9 L85.4 43.2\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.86\"/><path d=\"M85.4 43.2 L88.0 43.5\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.83\"/><path d=\"M88.0 43.5 L90.6 43.7\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.81\"/><path d=\"M90.6 43.7 L93.2 43.9\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.78\"/><path d=\"M93.2 43.9 L95.8 44.1\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.76\"/><path d=\"M95.8 44.1 L98.4 44.2\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.73\"/><path d=\"M98.4 44.2 L101.0 44.3\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.69\"/><path d=\"M101.0 44.3 L103.6 44.5\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.66\"/><path d=\"M103.6 44.5 L106.2 44.6\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.62\"/><path d=\"M106.2 44.6 L108.9 44.6\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.58\"/><path d=\"M108.9 44.6 L111.5 44.7\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.53\"/><path d=\"M111.5 44.7 L114.1 44.8\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.49\"/><path d=\"M114.1 44.8 L116.7 44.8\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.44\"/><path d=\"M116.7 44.8 L119.3 44.9\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.39\"/><path d=\"M119.3 44.9 L121.9 44.9\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.33\"/><path d=\"M121.9 44.9 L124.5 44.9\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.27\"/><path d=\"M124.5 44.9 L127.1 45.0\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.21\"/><path d=\"M127.1 45.0 L129.7 45.0\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.14\"/><path d=\"M129.7 45.0 L132.3 45.0\" fill=\"none\" stroke=\"#A27B4C\" stroke-width=\"1\" stroke-opacity=\"0.07\"/><rect x=\"27\" y=\"9\" width=\"3\" height=\"36\" fill=\"#A27B4C\"/><path d=\"M138.3 23.0 L140.3 25.6\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"1.00\"/><path d=\"M140.3 25.6 L142.3 27.9\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"1.00\"/><path d=\"M142.3 27.9 L144.3 29.9\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"1.00\"/><path d=\"M144.3 29.9 L146.3 31.7\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"1.00\"/><path d=\"M146.3 31.7 L148.3 33.3\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"1.00\"/><path d=\"M148.3 33.3 L150.3 34.7\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"1.00\"/><path d=\"M150.3 34.7 L152.3 36.0\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"1.00\"/><path d=\"M152.3 36.0 L154.3 37.1\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.99\"/><path d=\"M154.3 37.1 L156.3 38.1\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.99\"/><path d=\"M156.3 38.1 L158.3 38.9\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.99\"/><path d=\"M158.3 38.9 L160.3 39.7\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.98\"/><path d=\"M160.3 39.7 L162.3 40.4\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.98\"/><path d=\"M162.3 40.4 L164.3 41.0\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.97\"/><path d=\"M164.3 41.0 L166.3 41.5\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.97\"/><path d=\"M166.3 41.5 L168.3 41.9\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.96\"/><path d=\"M168.3 41.9 L170.3 42.3\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.95\"/><path d=\"M170.3 42.3 L172.3 42.7\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.94\"/><path d=\"M172.3 42.7 L174.3 43.0\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.92\"/><path d=\"M174.3 43.0 L176.3 43.3\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.91\"/><path d=\"M176.3 43.3 L178.3 43.5\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.89\"/><path d=\"M178.3 43.5 L180.3 43.7\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.88\"/><path d=\"M180.3 43.7 L182.3 43.9\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.86\"/><path d=\"M182.3 43.9 L184.3 44.1\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.83\"/><path d=\"M184.3 44.1 L186.3 44.2\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.81\"/><path d=\"M186.3 44.2 L188.3 44.3\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.78\"/><path d=\"M188.3 44.3 L190.3 44.4\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.76\"/><path d=\"M190.3 44.4 L192.3 44.5\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.73\"/><path d=\"M192.3 44.5 L194.3 44.6\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.69\"/><path d=\"M194.3 44.6 L196.3 44.7\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.66\"/><path d=\"M196.3 44.7 L198.3 44.7\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.62\"/><path d=\"M198.3 44.7 L200.3 44.8\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.58\"/><path d=\"M200.3 44.8 L202.3 44.8\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.53\"/><path d=\"M202.3 44.8 L204.3 44.9\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.49\"/><path d=\"M204.3 44.9 L206.3 44.9\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.44\"/><path d=\"M206.3 44.9 L208.3 44.9\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.39\"/><path d=\"M208.3 44.9 L210.3 44.9\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.33\"/><path d=\"M210.3 44.9 L212.3 45.0\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.27\"/><path d=\"M212.3 45.0 L214.3 45.0\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.21\"/><path d=\"M214.3 45.0 L216.3 45.0\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.14\"/><path d=\"M216.3 45.0 L218.3 45.0\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.07\"/><rect x=\"137.3\" y=\"23\" width=\"2\" height=\"22\" fill=\"#5E8C7A\"/><path d=\"M248.7 23.0 L250.7 25.6\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"1.00\"/><path d=\"M250.7 25.6 L252.7 27.9\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"1.00\"/><path d=\"M252.7 27.9 L254.7 29.9\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"1.00\"/><path d=\"M254.7 29.9 L256.7 31.7\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"1.00\"/><path d=\"M256.7 31.7 L258.7 33.3\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"1.00\"/><path d=\"M258.7 33.3 L260.7 34.7\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"1.00\"/><path d=\"M260.7 34.7 L262.7 36.0\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"1.00\"/><path d=\"M262.7 36.0 L264.7 37.1\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.99\"/><path d=\"M264.7 37.1 L266.7 38.1\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.99\"/><path d=\"M266.7 38.1 L268.7 38.9\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.99\"/><path d=\"M268.7 38.9 L270.7 39.7\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.98\"/><path d=\"M270.7 39.7 L272.7 40.4\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.98\"/><path d=\"M272.7 40.4 L274.7 41.0\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.97\"/><path d=\"M274.7 41.0 L276.7 41.5\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.97\"/><path d=\"M276.7 41.5 L278.7 41.9\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.96\"/><path d=\"M278.7 41.9 L280.7 42.3\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.95\"/><path d=\"M280.7 42.3 L282.7 42.7\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.94\"/><path d=\"M282.7 42.7 L284.7 43.0\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.92\"/><path d=\"M284.7 43.0 L286.7 43.3\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.91\"/><path d=\"M286.7 43.3 L288.7 43.5\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.89\"/><path d=\"M288.7 43.5 L290.7 43.7\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.88\"/><path d=\"M290.7 43.7 L292.7 43.9\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.86\"/><path d=\"M292.7 43.9 L294.7 44.1\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.83\"/><path d=\"M294.7 44.1 L296.7 44.2\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.81\"/><path d=\"M296.7 44.2 L298.7 44.3\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.78\"/><path d=\"M298.7 44.3 L300.7 44.4\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.76\"/><path d=\"M300.7 44.4 L302.7 44.5\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.73\"/><path d=\"M302.7 44.5 L304.7 44.6\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.69\"/><path d=\"M304.7 44.6 L306.7 44.7\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.66\"/><path d=\"M306.7 44.7 L308.7 44.7\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.62\"/><path d=\"M308.7 44.7 L310.7 44.8\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.58\"/><path d=\"M310.7 44.8 L312.7 44.8\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.53\"/><path d=\"M312.7 44.8 L314.7 44.9\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.49\"/><path d=\"M314.7 44.9 L316.7 44.9\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.44\"/><path d=\"M316.7 44.9 L318.7 44.9\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.39\"/><path d=\"M318.7 44.9 L320.7 44.9\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.33\"/><path d=\"M320.7 44.9 L322.7 45.0\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.27\"/><path d=\"M322.7 45.0 L324.7 45.0\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.21\"/><path d=\"M324.7 45.0 L326.7 45.0\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.14\"/><path d=\"M326.7 45.0 L328.7 45.0\" fill=\"none\" stroke=\"#5E8C7A\" stroke-width=\"1\" stroke-opacity=\"0.07\"/><rect x=\"247.7\" y=\"23\" width=\"2\" height=\"22\" fill=\"#5E8C7A\"/><rect x=\"355\" y=\"1\" width=\"2\" height=\"44\" fill=\"#D2C9BB\"/><rect x=\"358\" y=\"1\" width=\"2\" height=\"44\" fill=\"#D2C9BB\"/><text x=\"27\" y=\"64\">0:00</text><text x=\"138.3\" y=\"64\" text-anchor=\"middle\">5:00</text><text x=\"248.7\" y=\"64\" text-anchor=\"middle\">10:00</text><text x=\"360\" y=\"64\" text-anchor=\"end\">15:00</text></svg>",
+      "css": ".ds-strip { display: block; width: 100%; background: #14110C; } .ds-strip text { fill: #9A907F; font-family: Roboto, sans-serif; font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Struck Bronze",
+    "overview": "Every bell is a strike that dies away into a tail. The session is drawn as the sound it will make, on a dark bronze ground with verdigris patina as the working colour. The materials stay matte: flat fills, thin lines, no light effects.\n\nThe app is used in a dim room, often right after waking. It is dark only, has generous empty ground, and gets dimmer still while a session runs. Controls are familiar Material 3 patterns (rows, bottom sheets, chips, dialogs) built in plain React Native. The time is the only text that breaks the ordinary type scale.\n\nThe code is the source of truth: tokens live in `src/ui/theme.ts`, controls in `src/ui/controls.tsx`, the sheet and dialog in `src/ui/overlays.tsx`, the strip in `src/ui/ResonanceStrip.tsx` with its geometry in `src/core/strip.ts`. Sizes written as px in the frontmatter are sp for type and dp for everything else.",
+    "keyCharacteristics": [
+      "Dark only, warm near-black ground, matte surfaces.",
+      "One working colour, patina; bronze belongs to the starting bell and the app mark.",
+      "One oversized light time per screen; everything else is 12 to 24 sp.",
+      "Full-width rows divided by hairlines, with values right-aligned in tabular figures.",
+      "Settings open in bottom sheets; one main action sits at the bottom of the screen."
+    ],
+    "rules": [
+      {
+        "name": "The Dark Only Rule",
+        "body": "There is no light theme and no theme switch. The ground colour is also set in `app.json` and as the system background, so no launch or transition flashes white; a change to `ground` has to be made there and in `scripts/make-icons.py` too.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dim Session Rule",
+        "body": "On the running screen, nothing the app draws is brighter than `timeRunning`. Use the quiet colours and button variants, and hide the status bar, whose white icons would outshine the time.",
+        "section": "colors"
+      },
+      {
+        "name": "The Bell Ink Rule",
+        "body": "Starting bell bronze, interval bells patina, ending bell ash. Colour never carries the meaning alone: height and line weight, or doubling, repeat it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Contrast Floor Rule",
+        "body": "Text is at least 4.5:1 on the surface it sits on, and graphics that carry meaning at least 3:1. `quiet` only reaches that on the ground, so don't move it onto sheets or dialogs.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Big Time Rule",
+        "body": "A screen has at most one oversized figure, and it is a time.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Times and numbers that change or line up use tabular figures (`fontVariant: [\"tabular-nums\"]`), so they don't shift. The time roles and `labelSmall` include it; add it to other roles where needed.",
+        "section": "typography"
+      },
+      {
+        "name": "The Font Scale Rule",
+        "body": "Type follows the phone's font size setting, so containers use a minimum height rather than a fixed one. Row values may wrap to two lines, between names rather than inside one. Anything that computes its own text width, like the strip's labels, must take `fontScale` into account.",
+        "section": "typography"
+      },
+      {
+        "name": "The Matte Rule",
+        "body": "No shadows, gradients, glows or blur. A surface that comes forward gets one step lighter.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** take colours, type and spacing from `src/ui/theme.ts`, and check contrast against the surface the element sits on.",
+      "**Do** keep one filled button per screen or dialog, and make it the expected next step.",
+      "**Do** use hairline rows for lists of settings or records, with values right-aligned in tabular figures.",
+      "**Do** open settings and choices in a `Sheet`, and apply changes at once.",
+      "**Do** back up every colour signal with words, an icon, or line weight.",
+      "**Do** set destructive choices apart: last, outlined, with extra space.",
+      "**Do** check new screens at a font scale of 1.3 and with animations turned off."
+    ],
+    "donts": [
+      "**Don't** add a light theme, or white or bright areas.",
+      "**Don't** put anything but the time, its state and the session controls on the running screen.",
+      "**Don't** use shadows, gradients, glows or blur.",
+      "**Don't** group settings into raised cards, or show the session as a progress ring.",
+      "**Don't** use bronze for buttons, links or text; it means the starting bell.",
+      "**Don't** use `quiet`, `quietPatina` or `quietContainer` outside the running screen.",
+      "**Don't** use `seam` or `track` for text.",
+      "**Don't** animate the strip, or use motion as decoration.",
+      "**Don't** add streaks, badges or congratulations; the summary states what was meditated."
+    ]
+  }
+}
