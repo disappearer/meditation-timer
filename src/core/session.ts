@@ -153,6 +153,22 @@ export function sessionResult(state: SessionState): SessionResult | null {
   return state.phase === "finished" ? state.result : null;
 }
 
+/**
+ * What to have saved at this point, or null if nothing should be. A meditation that reached its
+ * end is worth saving at once, so it survives the app being closed before Finish or Done;
+ * overtime is added on the summary, counted until the user says otherwise.
+ */
+export function resultSoFar(state: SessionState, now: number): SessionResult | null {
+  if (state.phase === "finished") return state.result;
+  if (state.phase !== "overtime" && state.phase !== "summary") return null;
+  return {
+    meditatedMs: plannedMs(state),
+    plannedMs: plannedMs(state),
+    overtimeMs: state.phase === "summary" ? overtimeAt(state, now) : 0,
+    partial: false,
+  };
+}
+
 /** Active (unpaused) ms since the session started, warm-up included. */
 function elapsedMs(state: SessionState, now: number): number {
   const until = state.pausedAt ?? now;

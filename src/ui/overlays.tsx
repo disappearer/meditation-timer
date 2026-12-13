@@ -3,6 +3,7 @@ import {
   AccessibilityInfo,
   Animated,
   Easing,
+  KeyboardAvoidingView,
   Modal,
   PanResponder,
   Pressable,
@@ -164,32 +165,36 @@ function settle(offset: Animated.Value) {
   }).start();
 }
 
-/** Material dialog, for decisions that must interrupt (stopping a session early). */
+/** Material dialog, for decisions that must interrupt and for naming something. */
 export function Dialog({
   visible,
   onDismiss,
   title,
   body,
+  children,
   actions,
 }: {
   visible: boolean;
   onDismiss: () => void;
   title: string;
-  body: string;
+  body?: string;
+  children?: ReactNode;
   actions: ReactNode;
 }) {
   const rise = useRise(visible, 16);
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onDismiss} statusBarTranslucent>
-      <View style={styles.dialogScrim}>
+      {/* Padding keeps a dialog with a text field above the keyboard. */}
+      <KeyboardAvoidingView behavior="padding" style={styles.dialogScrim}>
         <Animated.View style={[styles.dialog, rise]} accessibilityViewIsModal>
           <Text style={[type.headline, { color: color.text }]} accessibilityRole="header">
             {title}
           </Text>
-          <Text style={[type.bodySmall, styles.dialogBody]}>{body}</Text>
+          {body && <Text style={[type.bodySmall, styles.dialogBody]}>{body}</Text>}
+          {children}
           <View style={styles.dialogActions}>{actions}</View>
         </Animated.View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }

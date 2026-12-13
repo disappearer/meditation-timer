@@ -19,8 +19,13 @@ export const DEFAULT_SETUP: SessionSetup = {
   gains: { start: 1, interval: 0.7, ambient: 0.5, end: 1 },
 };
 
-/** Drops sound ids that no longer exist (e.g. after the sound catalog changes). */
-function sanitize(setup: SessionSetup): SessionSetup {
+/** Fills in what a saved setup lacks and drops sounds that no longer exist. */
+export function sanitizeSetup(saved: Partial<SessionSetup>): SessionSetup {
+  const setup: SessionSetup = {
+    timer: { ...DEFAULT_SETUP.timer, ...saved.timer },
+    ambient: saved.ambient === undefined ? DEFAULT_SETUP.ambient : saved.ambient,
+    gains: { ...DEFAULT_SETUP.gains, ...saved.gains },
+  };
   const bell = (id: string | null) => (id && BELL_SOUNDS[id] ? id : id === null ? null : DEFAULT_SETUP.timer.endBell);
   return {
     ...setup,
@@ -38,12 +43,7 @@ function load(): SessionSetup {
   try {
     const raw = Storage.getItemSync(KEY);
     if (!raw) return DEFAULT_SETUP;
-    const saved = JSON.parse(raw) as Partial<SessionSetup>;
-    return sanitize({
-      timer: { ...DEFAULT_SETUP.timer, ...saved.timer },
-      ambient: saved.ambient === undefined ? DEFAULT_SETUP.ambient : saved.ambient,
-      gains: { ...DEFAULT_SETUP.gains, ...saved.gains },
-    });
+    return sanitizeSetup(JSON.parse(raw));
   } catch {
     return DEFAULT_SETUP;
   }
@@ -62,6 +62,11 @@ export function updateSetup(change: (current: SessionSetup) => SessionSetup): vo
   setup = change(getSetup());
   Storage.setItemSync(KEY, JSON.stringify(setup));
   for (const listener of listeners) listener();
+}
+
+/** Switches to another setup as a whole, e.g. a preset. */
+export function replaceSetup(next: SessionSetup): void {
+  updateSetup(() => next);
 }
 
 export function useSetup(): SessionSetup {

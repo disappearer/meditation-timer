@@ -6,6 +6,9 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { startSession } from "@/audio/session-store";
 import { AMBIENT_SOUNDS, BELL_SOUNDS } from "@/audio/sounds";
 import { formatClock, formatWarmup } from "@/core/format";
+import { matchingPreset } from "@/core/presets";
+import { usePresets } from "@/data/presets";
+import { PresetsSheet } from "@/setup/presets";
 import {
   AmbientSheet,
   BellsSheet,
@@ -21,7 +24,7 @@ import { Button, IconButton, ListRow } from "@/ui/controls";
 import { ResonanceStrip } from "@/ui/ResonanceStrip";
 import { color, space, type } from "@/ui/theme";
 
-type SheetName = "duration" | "warmup" | "ambient" | "interval" | "bells" | "volume";
+type SheetName = "duration" | "warmup" | "ambient" | "interval" | "bells" | "volume" | "presets";
 
 /** Keeps a name in one piece, so that a row value wraps between names rather than inside one. */
 const unbroken = (name: string) => name.replaceAll(" ", "\u00A0");
@@ -31,6 +34,7 @@ export default function SetupScreen() {
   const setup = useSetup();
   const { timer } = setup;
   const [sheet, setSheet] = useState<SheetName | null>(null);
+  const preset = matchingPreset(usePresets(), setup);
   const close = () => setSheet(null);
 
   const start = () => {
@@ -43,9 +47,11 @@ export default function SetupScreen() {
   return (
     <View style={[styles.screen, { paddingTop: insets.top }]}>
       <View style={styles.appBar}>
-        <Text style={[type.title, styles.appTitle]} accessibilityRole="header">
-          Meditation
+        <Text style={[type.title, styles.appTitle]} accessibilityRole="header" numberOfLines={1}>
+          {preset?.name ?? "Meditation"}
         </Text>
+        <IconButton icon="bookmark-outline" label="Presets" onPress={() => setSheet("presets")} />
+        <IconButton icon="chart-bar" label="Statistics" onPress={() => router.push("/stats")} />
         <IconButton icon="volume-high" label="Volume" onPress={() => setSheet("volume")} />
       </View>
 
@@ -89,6 +95,7 @@ export default function SetupScreen() {
       <AmbientSheet visible={sheet === "ambient"} onClose={close} />
       <IntervalSheet visible={sheet === "interval"} onClose={close} />
       <BellsSheet visible={sheet === "bells"} onClose={close} />
+      <PresetsSheet visible={sheet === "presets"} onClose={close} />
       <VolumeSheet visible={sheet === "volume"} onClose={close} />
     </View>
   );
@@ -96,8 +103,8 @@ export default function SetupScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: color.ground },
-  appBar: { height: 64, flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingLeft: space.lg, paddingRight: space.xs },
-  appTitle: { color: color.text },
+  appBar: { height: 64, flexDirection: "row", alignItems: "center", paddingLeft: space.lg, paddingRight: space.xs },
+  appTitle: { color: color.text, flex: 1 },
   content: { paddingBottom: space.xl },
   timeBlock: { paddingHorizontal: space.lg, paddingTop: space.lg },
   time: { color: color.text },

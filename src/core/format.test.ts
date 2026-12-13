@@ -1,4 +1,4 @@
-import { formatClock, formatWarmup } from "./format";
+import { formatClock, formatDuration, formatWarmup } from "./format";
 
 describe("formatClock", () => {
   it("shows minutes and seconds, rounding partial seconds up while counting down", () => {
@@ -19,5 +19,15 @@ describe("formatWarmup", () => {
     expect(formatWarmup(15)).toBe("15 s");
     expect(formatWarmup(60)).toBe("1 min");
     expect(formatWarmup(90)).toBe("1 min 30 s");
+  });
+});
+
+describe("formatDuration", () => {
+  it("uses the units that matter and rounds down", () => {
+    expect(formatDuration(0)).toBe("0 min");
+    expect(formatDuration(42_900)).toBe("42 s");
+    expect(formatDuration(25 * 60_000 + 59_000)).toBe("25 min");
+    expect(formatDuration(65 * 60_000)).toBe("1 h 5 min");
+    expect(formatDuration(120 * 60_000)).toBe("2 h");
   });
 });

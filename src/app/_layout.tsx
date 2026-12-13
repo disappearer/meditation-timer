@@ -30,6 +30,7 @@ export default function RootLayout() {
         }}
       >
         <Stack.Screen name="index" />
+        <Stack.Screen name="stats" />
         {/* A running session leaves only through Stop or Finish, never a back swipe. */}
         <Stack.Screen name="session" options={{ gestureEnabled: false }} />
       </Stack>

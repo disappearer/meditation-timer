@@ -1,4 +1,4 @@
-import { createSession, sessionClock, sessionReducer, sessionResult, type SessionState } from "./session";
+import { createSession, resultSoFar, sessionClock, sessionReducer, sessionResult, type SessionState } from "./session";
 
 const T0 = 1_000_000; // wall-clock ms when the user pressed start
 const sec = (s: number) => s * 1000;
@@ -129,5 +129,35 @@ describe("session", () => {
       const done = run(s, { type: "finish", now: endAt + min(45) }, { type: "confirm", countOvertime: true });
       expect(sessionResult(done)?.overtimeMs).toBe(min(30));
     });
+  });
+});
+
+describe("resultSoFar", () => {
+  const overtime = () => run(start(), { type: "tick", now: T0 + sec(15) + min(12) });
+
+  it("has nothing to save before the ending bell, or while asking about an early stop", () => {
+    const running = run(start(), { type: "tick", now: T0 + min(5) });
+    expect(resultSoFar(running, T0 + min(5))).toBeNull();
+    expect(resultSoFar(run(running, { type: "stop", now: T0 + min(5) }), T0 + min(6))).toBeNull();
+  });
+
+  it("saves the planned time once the meditation is complete", () => {
+    expect(resultSoFar(overtime(), T0 + min(13))).toEqual({
+      meditatedMs: min(10),
+      plannedMs: min(10),
+      overtimeMs: 0,
+      partial: false,
+    });
+  });
+
+  it("adds the overtime on the summary until the user decides", () => {
+    const summary = run(overtime(), { type: "finish", now: T0 + sec(15) + min(12) });
+    expect(resultSoFar(summary, T0 + min(30))?.overtimeMs).toBe(min(2));
+    expect(resultSoFar(run(summary, { type: "confirm", countOvertime: false }), T0 + min(30))?.overtimeMs).toBe(0);
+  });
+
+  it("saves nothing for a discarded session", () => {
+    const s = run(start(), { type: "stop", now: T0 + min(5) }, { type: "discard" });
+    expect(resultSoFar(s, T0 + min(6))).toBeNull();
   });
 });
