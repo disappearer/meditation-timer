@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState, type ComponentRef } from "react";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 
 import { findByName, matchingPreset } from "@/core/presets";
@@ -8,6 +8,9 @@ import { Dialog, Sheet } from "@/ui/overlays";
 import { color, space, type } from "@/ui/theme";
 
 import { replaceSetup, useSetup } from "./store";
+
+/** Android ignores a request for the keyboard until the dialog's window has focus. */
+const KEYBOARD_DELAY_MS = 150;
 
 type Task = { kind: "save" } | { kind: "rename"; preset: Preset } | { kind: "delete"; preset: Preset };
 
@@ -115,6 +118,7 @@ function NameDialog({
   onSubmit: (name: string, existing?: Preset) => void;
   onDone: () => void;
 }) {
+  const input = useRef<ComponentRef<typeof TextInput>>(null);
   const [name, setName] = useState(renaming?.name ?? "");
   const existing = findByName(presets, name, renaming?.id);
   const blocked = name.trim() === "" || (renaming !== undefined && existing !== undefined);
@@ -133,6 +137,7 @@ function NameDialog({
     <Dialog
       visible
       onDismiss={onDone}
+      onShow={() => setTimeout(() => input.current?.focus(), KEYBOARD_DELAY_MS)}
       title={title}
       actions={
         <>
@@ -145,7 +150,7 @@ function NameDialog({
         value={name}
         onChangeText={setName}
         onSubmitEditing={submit}
-        autoFocus
+        ref={input}
         selectTextOnFocus
         maxLength={40}
         autoCapitalize="sentences"

@@ -169,6 +169,7 @@ function settle(offset: Animated.Value) {
 export function Dialog({
   visible,
   onDismiss,
+  onShow,
   title,
   body,
   children,
@@ -176,6 +177,8 @@ export function Dialog({
 }: {
   visible: boolean;
   onDismiss: () => void;
+  /** Called once it is on screen; only then can a text field open the keyboard. */
+  onShow?: () => void;
   title: string;
   body?: string;
   children?: ReactNode;
@@ -183,7 +186,7 @@ export function Dialog({
 }) {
   const rise = useRise(visible, 16);
   return (
-    <Modal visible={visible} transparent animationType="fade" onRequestClose={onDismiss} statusBarTranslucent>
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={onDismiss} onShow={onShow} statusBarTranslucent>
       {/* Padding keeps a dialog with a text field above the keyboard. */}
       <KeyboardAvoidingView behavior="padding" style={styles.dialogScrim}>
         <Animated.View style={[styles.dialog, rise]} accessibilityViewIsModal>
