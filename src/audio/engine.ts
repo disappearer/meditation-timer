@@ -287,11 +287,17 @@ function freePlayer(player: AudioPlayer): void {
 let notificationsSetUp: Promise<boolean> | null = null;
 
 /**
+ * A development app can lack a newly added bell file, and its channel then keeps the default sound
+ * even after a release is installed over it. So the release has channels of its own.
+ */
+const CHANNEL_PREFIX = __DEV__ ? "session-end-" : "ending-bell-";
+
+/**
  * The channel that rings the given bell, or null without notification permission. Android fixes
  * a channel's sound when it is created, so there is one per bell, made when first needed.
  */
 async function backupChannel(bell: SoundId): Promise<string | null> {
-  const id = `session-end-${bell}`;
+  const id = `${CHANNEL_PREFIX}${bell}`;
   await Notifications.setNotificationChannelAsync(id, {
     name: `Session end: ${BELL_SOUNDS[bell]?.label ?? bell}`,
     importance: AndroidImportance.HIGH,
@@ -315,6 +321,12 @@ function notificationsReady(): Promise<boolean> {
     });
     // From before the backup had the bell's own sound.
     await Notifications.deleteNotificationChannelAsync("session-end");
+    if (!__DEV__) {
+      // Left by a development app this release was installed over.
+      await Promise.all(
+        Object.keys(BELL_SOUNDS).map((bell) => Notifications.deleteNotificationChannelAsync(`session-end-${bell}`)),
+      );
+    }
     const { granted } = await Notifications.requestPermissionsAsync();
     return granted;
   })();
