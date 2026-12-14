@@ -15,7 +15,7 @@ calc() { python3 -c "print(round($1, 3))"; }
 levels() { ffmpeg -hide_banner -i "$1" -af ebur128=peak=sample -f null - 2>&1; }
 
 # bell <name> <source> <start s> <length s> <fade-out s>
-# One strike. All bells get the same loudest moment (-21 LUFS), unless that would clip.
+# One strike. All bells get the same loudest moment (-15 LUFS), unless that would clip.
 bell() {
   ffmpeg -loglevel error -y -ss "$3" -t "$4" -i "$SRC/$2" \
     -af "highpass=f=40,afade=t=in:d=0.004,afade=t=out:st=$(calc "$4-$5"):d=$5:curve=qsin" -ar 44100 "$TMP/a.wav"
@@ -23,13 +23,14 @@ bell() {
   log=$(levels "$TMP/a.wav")
   loudest=$(grep -oE " M: *-?[0-9.]+" <<<"$log" | sed 's/.*M: *//' | sort -g | tail -1)
   peak=$(grep "Peak:" <<<"$log" | tail -1 | awk '{print $2}')
-  gain=$(calc "min(-21-($loudest), -1.5-($peak))")
+  gain=$(calc "min(-15-($loudest), -1.5-($peak))")
   ffmpeg -loglevel error -y -i "$TMP/a.wav" -af "volume=${gain}dB" -c:a libmp3lame -q:a 2 -map_metadata -1 "$OUT/$1.mp3"
   echo "$1: ${gain} dB"
 }
 
 # ambient <name> <source> <start s> <length s> <blend s>
-# The recording's end is blended into its start, so it repeats without a seam. All at -26 LUFS.
+# The recording's end is blended into its start, so it repeats without a seam. All at -20 LUFS;
+# the limiter only catches stray splashes.
 ambient() {
   ffmpeg -loglevel error -y -ss "$3" -t "$(calc "$4+$5")" -i "$SRC/$2" -af "highpass=f=40" -ar 44100 -ac 2 "$TMP/a.wav"
   ffmpeg -loglevel error -y -i "$TMP/a.wav" -filter_complex "
@@ -41,8 +42,8 @@ ambient() {
     [blend][rest]concat=n=2:v=0:a=1" "$TMP/b.wav"
   local loudness gain
   loudness=$(levels "$TMP/b.wav" | grep "I:" | tail -1 | awk '{print $2}')
-  gain=$(calc "-26-($loudness)")
-  ffmpeg -loglevel error -y -i "$TMP/b.wav" -af "volume=${gain}dB" -c:a libmp3lame -b:a 128k -map_metadata -1 "$OUT/$1.mp3"
+  gain=$(calc "-20-($loudness)")
+  ffmpeg -loglevel error -y -i "$TMP/b.wav" -af "volume=${gain}dB,alimiter=limit=0.84:level=0" -c:a libmp3lame -b:a 128k -map_metadata -1 "$OUT/$1.mp3"
   echo "$1: ${gain} dB"
 }
 
