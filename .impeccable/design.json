@@ -504,7 +504,7 @@
       "**Don't** use `quiet`, `quietPatina` or `quietContainer` outside the running screen.",
       "**Don't** use `seam` or `track` for text.",
       "**Don't** animate the strip, or use motion as decoration.",
-      "**Don't** add streaks, badges or congratulations; the summary states what was meditated."
+      "**Don't** turn records into rewards: streaks are plain figures in the statistics, with no badges, goals, reminders or congratulations."
     ]
   }
 }
