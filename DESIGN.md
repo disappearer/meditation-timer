@@ -329,6 +329,18 @@ The app's signature: `ResonanceStrip` draws a timer's bells along a time axis. G
 - **Static:** it shows the plan, not progress. It doesn't animate and doesn't appear on the running screen.
 - **Accessible:** it is read as one sentence listing each bell and its time.
 
+### Daily chart
+`DailyChart` in `src/stats`: time meditated per day, one bar a day, for 7 or 30 days.
+- Patina bars at most 12 dp wide on a `seam` baseline, at least 2 dp apart; the picked day is `onPatinaContainer`. One series, so no legend.
+- There is no axis scale. The day and its time are written above the chart, today at first; touching or sliding over the chart picks another day. The history below holds the exact figures.
+- Screen readers get one adjustable control that steps through the days.
+
+### Figures and history
+Statistics are rows with a dim label and a value on the right, 48 dp high, and can't be pressed. A history row (64 dp) shows the day and start time, then the meditated time; `/ 15:00` in dim marks an early stop and `+2:37` in patina the counted overtime. It opens a sheet with the details and an outlined Delete.
+
+### Text field
+One field in a dialog, for naming a preset: 56 dp high, 8 dp radius, `textDim` border, patina cursor. A line under it is reserved for a message, so the dialog doesn't jump when one appears. Focus it from the dialog's `onShow` after a short delay, or Android won't open the keyboard.
+
 ### Motion
 Short and only for things that appear or leave. Values are in milliseconds.
 - **Sheet:** slides up in 320 (exponential ease-out) and down in 200 (quadratic ease-in); the scrim fades in 200. A drag that isn't completed settles in 200 (cubic ease-out).
@@ -360,4 +372,4 @@ State is always written out: "warm-up", "paused" and "overtime" under the runnin
 - **Don't** use `quiet`, `quietPatina` or `quietContainer` outside the running screen.
 - **Don't** use `seam` or `track` for text.
 - **Don't** animate the strip, or use motion as decoration.
-- **Don't** add streaks, badges or congratulations; the summary states what was meditated.
+- **Don't** turn records into rewards: streaks are plain figures in the statistics, with no badges, goals, reminders or congratulations.

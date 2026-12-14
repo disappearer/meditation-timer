@@ -80,7 +80,8 @@ export function DailyChart({ days }: { days: DayTotal[] }) {
                     type.labelSmall,
                     styles.label,
                     { width: labelWidth, left: clamp((i + 0.5) * column - labelWidth / 2, 0, width - labelWidth) },
-                    // The last label is held inside the edge, so it lines up with its bar there.
+                    // The outer labels are held inside the edges, so they line up with their bars there.
+                    weekly && (i + 0.5) * column < labelWidth / 2 && { textAlign: "left" },
                     weekly && i === days.length - 1 && { textAlign: "right" },
                     i === selected && styles.labelSelected,
                   ]}
