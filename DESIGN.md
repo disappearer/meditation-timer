@@ -280,10 +280,10 @@ Plain pills with an optional 20 dp leading icon.
 A 48 dp target with a 24 dp icon from MaterialCommunityIcons, and a required `label` for screen readers. The tint is `text` by default; previews in sheets use `onPatinaContainer`.
 
 ### List row
-`ListRow`: dim label on the left, current value on the right in ash, at least 64 dp high, with a seam below. The whole row opens a sheet. Show what is set ("2 bells · Test bell") or "Off" / "None". A middle dot joins details.
+`ListRow`: dim label on the left, current value on the right in ash, at least 64 dp high, with a seam below. The whole row opens a sheet. Show what is set ("2 bells · Singing bowl") or "Off" / "None". A middle dot joins details.
 
 ### Radio row
-`RadioRow`: choose one from a vertical list, such as sounds; at least 56 dp high with a 24 dp mark. Lists that allow silence start with "None". It accepts a `trailing` action, which no screen uses yet. Choosing a sound applies it and plays a preview. "Test bell" and "Test noise" are placeholder sounds, so don't design around their names or count.
+`RadioRow`: choose one from a vertical list, such as sounds; at least 56 dp high with a 24 dp mark. Lists that allow silence start with "None". It accepts a `trailing` action, which no screen uses yet. Choosing a sound applies it and plays a preview.
 
 ### Chips
 Choose one from a few short options: preset lengths, or a mode. Unselected has a `textDim` border; selected has a Deep Patina fill and a check mark, so the state doesn't depend on colour. They wrap with 8 dp gaps.

@@ -47,7 +47,19 @@
           "recordAudioAndroid": false
         }
       ],
-      "expo-notifications",
+      [
+        "expo-notifications",
+        {
+          "sounds": [
+            "./assets/sounds/singing_bowl.mp3",
+            "./assets/sounds/large_gong.mp3",
+            "./assets/sounds/deep_gong.mp3",
+            "./assets/sounds/soft_gong.mp3",
+            "./assets/sounds/temple_bell.mp3",
+            "./assets/sounds/small_bell.mp3"
+          ]
+        }
+      ],
       "expo-asset"
     ],
     "experiments": {

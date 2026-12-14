@@ -41,3 +41,6 @@ example
 # generated native folders
 /ios
 /android
+
+# Original recordings (large); scripts/make-sounds.sh cuts the app sounds from them
+/sound-sources/

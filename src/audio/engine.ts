@@ -13,7 +13,7 @@ import {
   type SessionState,
 } from "@/core/session";
 
-import { ambientSource, bellSource, localUri } from "./sounds";
+import { ambientSource, BELL_SOUNDS, bellSource, localUri } from "./sounds";
 
 /** Volume of each sound, 0 to 1, relative to the device volume. */
 export type Gains = { start: number; interval: number; ambient: number; end: number };
@@ -36,7 +36,6 @@ const UPDATE_INTERVAL_MS = 250;
 const BACKUP_GRACE_MS = 3_000;
 /** Ambient fade-out after Finish or a stop in overtime (the screen is on, so a timer is fine). */
 const FINISH_FADE_MS = 3_000;
-const END_CHANNEL = "session-end";
 
 /**
  * Runs one meditation session: the loop player, the bells, the session state machine and
@@ -253,14 +252,15 @@ export class SessionEngine {
 
     const { warmupSec, durationSec } = this.setup.timer;
     const endsInMs = (warmupSec + durationSec) * 1000 - clock.elapsedMs;
-    if (!(await notificationsReady())) return;
+    const channelId = await backupChannel(this.setup.timer.endBell);
+    if (!channelId) return;
 
     const id = await Notifications.scheduleNotificationAsync({
-      content: { title: "Meditation finished", body: "Your meditation time is up.", sound: true },
+      content: { title: "Meditation finished", body: "Your meditation time is up.", sound: `${this.setup.timer.endBell}.mp3` },
       trigger: {
         type: Notifications.SchedulableTriggerInputTypes.DATE,
         date: Date.now() + endsInMs + BACKUP_GRACE_MS,
-        channelId: END_CHANNEL,
+        channelId,
       },
     });
     if (gen === this.backupGen) this.backupId = id;
@@ -286,7 +286,22 @@ function freePlayer(player: AudioPlayer): void {
 
 let notificationsSetUp: Promise<boolean> | null = null;
 
-/** Asks for notification permission and creates the channel, once per app run. */
+/**
+ * The channel that rings the given bell, or null without notification permission. Android fixes
+ * a channel's sound when it is created, so there is one per bell, made when first needed.
+ */
+async function backupChannel(bell: SoundId): Promise<string | null> {
+  const id = `session-end-${bell}`;
+  await Notifications.setNotificationChannelAsync(id, {
+    name: `Session end: ${BELL_SOUNDS[bell]?.label ?? bell}`,
+    importance: AndroidImportance.HIGH,
+    sound: `${bell}.mp3`,
+  });
+  // Only now: Android 13+ shows the permission question once the app has a channel.
+  return (await notificationsReady()) ? id : null;
+}
+
+/** Asks for notification permission, once per app run. */
 function notificationsReady(): Promise<boolean> {
   notificationsSetUp ??= (async () => {
     // If the backup fires while the app is open, the audio clock has stalled: still ring.
@@ -298,12 +313,8 @@ function notificationsReady(): Promise<boolean> {
         shouldSetBadge: false,
       }),
     });
-    await Notifications.setNotificationChannelAsync(END_CHANNEL, {
-      name: "Session end",
-      importance: AndroidImportance.HIGH,
-      // No `sound`: the channel then uses the phone's notification sound. Naming "default"
-      // here makes expo-notifications look for a custom file and log an error.
-    });
+    // From before the backup had the bell's own sound.
+    await Notifications.deleteNotificationChannelAsync("session-end");
     const { granted } = await Notifications.requestPermissionsAsync();
     return granted;
   })();

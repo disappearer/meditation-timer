@@ -43,7 +43,7 @@ when the bell rings.
 
 ## Evidence on Hand
 
-No real sounds yet: placeholder test sounds in assets/sounds; CC0 sounds come in README step 6.
+Six bells and eight ambient sounds, all CC0 or public domain: assets/sounds/CREDITS.md.
 No users, reviews or store presence.
 
 ## Product Principles

@@ -4,14 +4,30 @@ import type { SoundId } from "@/core/schedule";
 
 type Sound = { label: string; source: number };
 
-// Placeholder test sounds; the real CC0 sounds come in step 6.
+// Sources and licences: assets/sounds/CREDITS.md. An id is also the file's name, and Android
+// finds the notification sound by it, so a new bell must be added to app.json as well.
 export const BELL_SOUNDS: Record<SoundId, Sound> = {
-  "test-bell": { label: "Test bell", source: require("../../assets/sounds/test-bell.mp3") },
+  singing_bowl: { label: "Singing bowl", source: require("../../assets/sounds/singing_bowl.mp3") },
+  large_gong: { label: "Large gong", source: require("../../assets/sounds/large_gong.mp3") },
+  deep_gong: { label: "Deep gong", source: require("../../assets/sounds/deep_gong.mp3") },
+  soft_gong: { label: "Soft gong", source: require("../../assets/sounds/soft_gong.mp3") },
+  temple_bell: { label: "Temple bell", source: require("../../assets/sounds/temple_bell.mp3") },
+  small_bell: { label: "Small bell", source: require("../../assets/sounds/small_bell.mp3") },
 };
 
 export const AMBIENT_SOUNDS: Record<SoundId, Sound> = {
-  "test-ambient": { label: "Test noise", source: require("../../assets/sounds/test-ambient.mp3") },
+  sea_waves: { label: "Sea waves", source: require("../../assets/sounds/sea_waves.mp3") },
+  brooklet: { label: "Brooklet", source: require("../../assets/sounds/brooklet.mp3") },
+  small_stream: { label: "Small stream", source: require("../../assets/sounds/small_stream.mp3") },
+  mountain_stream_1: { label: "Mountain stream 1", source: require("../../assets/sounds/mountain_stream_1.mp3") },
+  mountain_stream_2: { label: "Mountain stream 2", source: require("../../assets/sounds/mountain_stream_2.mp3") },
+  waterfall: { label: "Waterfall", source: require("../../assets/sounds/waterfall.mp3") },
+  small_dam: { label: "Small dam", source: require("../../assets/sounds/small_dam.mp3") },
+  wind: { label: "Wind", source: require("../../assets/sounds/wind.mp3") },
 };
+
+export const DEFAULT_BELL: SoundId = "singing_bowl";
+export const DEFAULT_AMBIENT: SoundId = "sea_waves";
 
 /**
  * Inaudible loop (brown noise at about -74 dB) played when the ambient sound is set to none.

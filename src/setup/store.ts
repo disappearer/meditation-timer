@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react";
 import { Storage } from "expo-sqlite/kv-store";
 
 import type { SessionSetup } from "@/audio/engine";
-import { AMBIENT_SOUNDS, BELL_SOUNDS } from "@/audio/sounds";
+import { AMBIENT_SOUNDS, BELL_SOUNDS, DEFAULT_AMBIENT, DEFAULT_BELL } from "@/audio/sounds";
 
 const KEY = "setup.v1";
 
@@ -10,23 +10,23 @@ export const DEFAULT_SETUP: SessionSetup = {
   timer: {
     warmupSec: 15,
     durationSec: 20 * 60,
-    startBell: "test-bell",
+    startBell: DEFAULT_BELL,
     intervalBells: { mode: "off" },
-    intervalBell: "test-bell",
-    endBell: "test-bell",
+    intervalBell: DEFAULT_BELL,
+    endBell: DEFAULT_BELL,
   },
   ambient: null,
   gains: { start: 1, interval: 0.7, ambient: 0.5, end: 1 },
 };
 
-/** Fills in what a saved setup lacks and drops sounds that no longer exist. */
+/** Fills in what a saved setup lacks, and swaps sounds that no longer exist for the default ones. */
 export function sanitizeSetup(saved: Partial<SessionSetup>): SessionSetup {
   const setup: SessionSetup = {
     timer: { ...DEFAULT_SETUP.timer, ...saved.timer },
     ambient: saved.ambient === undefined ? DEFAULT_SETUP.ambient : saved.ambient,
     gains: { ...DEFAULT_SETUP.gains, ...saved.gains },
   };
-  const bell = (id: string | null) => (id && BELL_SOUNDS[id] ? id : id === null ? null : DEFAULT_SETUP.timer.endBell);
+  const bell = (id: string | null) => (id && BELL_SOUNDS[id] ? id : id === null ? null : DEFAULT_BELL);
   return {
     ...setup,
     timer: {
@@ -35,7 +35,7 @@ export function sanitizeSetup(saved: Partial<SessionSetup>): SessionSetup {
       intervalBell: bell(setup.timer.intervalBell),
       endBell: bell(setup.timer.endBell),
     },
-    ambient: setup.ambient && AMBIENT_SOUNDS[setup.ambient] ? setup.ambient : null,
+    ambient: setup.ambient === null || AMBIENT_SOUNDS[setup.ambient] ? setup.ambient : DEFAULT_AMBIENT,
   };
 }
 

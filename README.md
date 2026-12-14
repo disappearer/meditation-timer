@@ -43,7 +43,7 @@ A simple personal meditation timer for Android. Built with Expo (React Native), 
 ## Technical
 - Expo (React Native), TypeScript, yarn; built as an Android APK
 - Sessions are stored locally in SQLite; nothing goes to the cloud
-- Free (CC0) bell, gong and ambient sounds bundled with the app
+- Free (CC0 or public domain) bell, gong and ambient sounds bundled with the app; sources in `assets/sounds/CREDITS.md`
 
 ## Implementation plan
 1. **Project setup:** Expo with expo-router, expo-audio, expo-sqlite, expo-notifications, expo-keep-awake and a volume module. The first test build checks that background audio works with the screen locked.
