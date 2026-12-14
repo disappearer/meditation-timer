@@ -8,6 +8,7 @@ import { AMBIENT_SOUNDS, BELL_SOUNDS } from "@/audio/sounds";
 import { formatClock, formatWarmup } from "@/core/format";
 import { matchingPreset } from "@/core/presets";
 import { usePresets } from "@/data/presets";
+import { InterruptionNotice } from "@/setup/InterruptionNotice";
 import { PresetsSheet } from "@/setup/presets";
 import {
   AmbientSheet,
@@ -87,6 +88,7 @@ export default function SetupScreen() {
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: insets.bottom + space.md }]}>
+        <InterruptionNotice />
         <Button label="Start" icon="play" size="large" onPress={start} />
       </View>
 

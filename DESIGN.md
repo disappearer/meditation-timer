@@ -282,6 +282,9 @@ A 48 dp target with a 24 dp icon from MaterialCommunityIcons, and a required `la
 ### List row
 `ListRow`: dim label on the left, current value on the right in ash, at least 64 dp high, with a seam below. The whole row opens a sheet. Show what is set ("2 bells · Singing bowl") or "Off" / "None". A middle dot joins details.
 
+### Do Not Disturb line
+`InterruptionNotice`: one centred line above Start, in dim 14 sp with an 18 dp outlined icon, 48 dp high. It shows only when Do Not Disturb is off or total silence would mute the bells, and opens the phone's settings. It is a reminder, not a warning: no colour, no container, and it never blocks Start, which keeps its place.
+
 ### Radio row
 `RadioRow`: choose one from a vertical list, such as sounds; at least 56 dp high with a 24 dp mark. Lists that allow silence start with "None". It accepts a `trailing` action, which no screen uses yet. Choosing a sound applies it and plays a preview.
 

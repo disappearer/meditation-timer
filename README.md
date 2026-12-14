@@ -14,6 +14,9 @@ A simple personal meditation timer for Android. Built with Expo (React Native), 
 - Device volume slider (controls the phone's real volume)
 - Separate volume for the starting bell, interval bells, ambient sound and ending bell, each relative to the device volume, with a preview button
 
+### Do Not Disturb
+- A quiet reminder above Start when Do Not Disturb is off, or when total silence would mute the bells; tapping it opens the phone's settings
+
 ### Running a session
 - Warm-up countdown, then the starting bell and the meditation countdown, with interval bells on schedule
 - Works with the screen locked (media foreground service with a persistent notification)
